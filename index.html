@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>冬日歐陸手帖｜Winter Europe 2026–2027</title>
+
+  <!-- Google Fonts: MUJI Minimalist Typography (Noto Sans TC, Noto Serif TC, Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            muji: {
+              bg: '#F7F5F0',        // 溫潤米白亞麻紙底色
+              paper: '#FFFFFF',     // 純白卡片
+              cream: '#EFECE6',     // 淺米灰區塊
+              ink: '#2E2B29',       // 無印深褐黑主文字
+              sub: '#635E59',       // 暖灰副文字
+              line: '#DFD9CE',      // 細緻暖灰邊框
+              red: '#7F1E22',       // 無印經典赤陶紅/朱紅 (重要警示/集合)
+              redSoft: '#F9ECEC',   // 淺朱紅底色
+              sage: '#4F6352',      // 大地橄欖綠 (輔助/完成狀態)
+              sageSoft: '#EDF2EE',  // 淺橄欖綠底色
+              ochre: '#9A6B2F',     // 暖赭石色 (天氣/提醒)
+              ochreSoft: '#FBF5EC'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            muji: '0 2px 10px rgba(46, 43, 41, 0.04)',
+            mujiLg: '0 6px 20px rgba(46, 43, 41, 0.07)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 日系無印紙質感與基礎大字體設定 */
+    html {
+      font-size: 16.5px;
+      scroll-behavior: smooth;
+      background-color: #F7F5F0;
+      color: #2E2B29;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background-color: #F7F5F0;
+      background-image: radial-gradient(rgba(46, 43, 41, 0.035) 1px, transparent 0);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 92px;
+    }
+
+    /* 隱藏橫向捲軸但保留滑動能力 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 語言切換控制 */
+    body.lang-zh .en-text {
+      display: none !important;
+    }
+    body.lang-en .zh-text {
+      display: none !important;
+    }
+
+    /* 雜誌首字下沉與優雅排版 */
+    .magazine-prose p {
+      line-height: 1.85;
+      margin-bottom: 0.9rem;
+    }
+
+    /* 計算機按鈕按壓回饋 */
+    .calc-btn {
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+    .calc-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* 底部安全距離適配 iPhone Home Bar */
+    .safe-pb {
+      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-muji-red selection:text-white">
+
+  <!-- ==================== 頂部無印極簡標頭 ==================== -->
+  <header class="sticky top-0 z-40 bg-muji-bg/95 backdrop-blur-md border-b border-muji-line">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-muji-red"></span>
+          <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wide text-muji-ink">
+            冬日歐陸手帖 <span class="font-sans font-normal text-sm text-muji-sub">2026–27</span>
+          </h1>
+        </div>
+        <p class="text-xs text-muji-sub mt-0.5">
+          <span class="zh-text">義・奧・捷 14日六人行手冊</span>
+          <span class="en-text">Italy · Austria · Czechia 14-Day Guide</span>
+        </p>
+      </div>
+
+      <!-- 雙語顯示模式切換器 (預設：中英雙語並排) -->
+      <div class="flex items-center bg-muji-cream p-1 rounded-xl border border-muji-line text-xs font-medium">
+        <button onclick="setLangMode('both')" id="btn-lang-both" class="px-2.5 py-1.5 rounded-lg bg-muji-paper text-muji-ink shadow-sm transition">
+          中/EN
+        </button>
+        <button onclick="setLangMode('zh')" id="btn-lang-zh" class="px-2.5 py-1.5 rounded-lg text-muji-sub transition">
+          中文
+        </button>
+        <button onclick="setLangMode('en')" id="btn-lang-en" class="px-2.5 py-1.5 rounded-lg text-muji-sub transition">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容容器 ==================== -->
+  <main class="max-w-2xl mx-auto px-4 pt-4">
+
+    <!-- ================================================================
+         TAB 1: 行程表 (ITINERARY)
+    ================================================================ -->
+    <section id="tab-itinerary" class="space-y-4">
+
+      <!-- 航班資訊摺疊卡片 (無價格、雙語) -->
+      <div class="bg-muji-paper rounded-xl border border-muji-line shadow-muji overflow-hidden">
+        <button onclick="toggleAccordion('flight-panel', 'flight-chevron')" class="w-full px-4 py-3.5 flex items-center justify-between text-left bg-muji-cream/60 hover:bg-muji-cream transition">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-muji-red text-white flex items-center justify-center text-sm">
+              <i class="fa-solid fa-plane-departure"></i>
+            </span>
+            <div>
+              <div class="font-bold text-base text-muji-ink">
+                <span class="zh-text">國際航班總覽</span>
+                <span class="en-text">International Flights</span>
+              </div>
+              <div class="text-xs text-muji-sub">
+                <span class="zh-text">12/19 去程 · 1/1 & 1/2 分批回程 (點擊展開詳情)</span>
+                <span class="en-text">19 Dec Outbound · 1 & 2 Jan Split Returns (Tap to expand)</span>
+              </div>
+            </div>
+          </div>
+          <i id="flight-chevron" class="fa-solid fa-chevron-down text-muji-sub transition-transform duration-200"></i>
+        </button>
+
+        <div id="flight-panel" class="hidden px-4 py-3.5 border-t border-muji-line space-y-3 text-sm">
+          <!-- 去程 -->
+          <div class="p-3 rounded-xl bg-muji-bg border border-muji-line">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-muji-red text-white text-xs font-bold">
+                <span class="zh-text">去程 Outbound · 19/12 (六)</span>
+                <span class="en-text">19 Dec (Sat) · All 6 Pax</span>
+              </span>
+              <span class="text-xs font-medium text-muji-sage">
+                <span class="zh-text">12/20 12:40 抵羅馬</span>
+                <span class="en-text">Arr. FCO 12:40 (20/12)</span>
+              </span>
+            </div>
+            <div class="space-y-1.5 mt-2">
+              <div class="flex items-center justify-between font-semibold text-muji-ink">
+                <span>00:45 – 05:20</span>
+                <span>SZX (深圳 Shenzhen) → DXB (杜拜 Dubai)</span>
+              </div>
+              <div class="flex items-center justify-between font-semibold text-muji-ink">
+                <span>08:55 – 12:40</span>
+                <span>DXB (杜拜 Dubai) → FCO (羅馬 Rome)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 回程 A (1/1) -->
+          <div class="p-3 rounded-xl bg-muji-bg border border-muji-line">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-muji-ink text-white text-xs font-bold">
+                <span class="zh-text">回程 A · 01/01 (五) 經北京</span>
+                <span class="en-text">Return A · 01 Jan via Beijing</span>
+              </span>
+            </div>
+            <div class="space-y-1.5 mt-2">
+              <div class="flex items-center justify-between font-semibold text-muji-ink">
+                <span>13:00 – 05:15 (+1)</span>
+                <span>PRG (布拉格 Prague) → PEK (北京 Beijing)</span>
+              </div>
+              <div class="flex items-center justify-between font-semibold text-muji-ink">
+                <span>08:30 – 11:55 (02/01)</span>
+                <span>PEK (北京 Beijing) → SZX (深圳 Shenzhen)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 回程 B (1/2) -->
+          <div class="p-3 rounded-xl bg-muji-bg border border-muji-line">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-muji-sage text-white text-xs font-bold">
+                <span class="zh-text">回程 B · 02/01 (六) 經杜拜</span>
+                <span class="en-text">Return B · 02 Jan via Dubai</span>
+              </span>
+            </div>
+            <div class="space-y-1.5 mt-2">
+              <div class="flex items-center justify-between font-semibold text-muji-ink">
+                <span>14:45 – 23:40</span>
+                <span>PRG (布拉格 Prague) → DXB (杜拜 Dubai)</span>
+              </div>
+              <div class="flex items-center justify-between font-semibold text-muji-ink">
+                <span>10:45 – 22:00 (03/01)</span>
+                <span>DXB (杜拜 Dubai) → SZX (深圳 Shenzhen)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 住宿資訊摺疊卡片 (嚴格遵守：不顯示任何價格) -->
+      <div class="bg-muji-paper rounded-xl border border-muji-line shadow-muji overflow-hidden">
+        <button onclick="toggleAccordion('hotel-panel', 'hotel-chevron')" class="w-full px-4 py-3.5 flex items-center justify-between text-left bg-muji-cream/60 hover:bg-muji-cream transition">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-muji-sage text-white flex items-center justify-center text-sm">
+              <i class="fa-solid fa-bed"></i>
+            </span>
+            <div>
+              <div class="font-bold text-base text-muji-ink">
+                <span class="zh-text">全程住宿地址一覽</span>
+                <span class="en-text">Accommodations Directory</span>
+              </div>
+              <div class="text-xs text-muji-sub">
+                <span class="zh-text">羅馬 · 佛羅倫斯 · 米蘭 · 夜火車 · 維也納 · 布拉格</span>
+                <span class="en-text">Rome · Florence · Milan · Nightjet · Vienna · Prague</span>
+              </div>
+            </div>
+          </div>
+          <i id="hotel-chevron" class="fa-solid fa-chevron-down text-muji-sub transition-transform duration-200"></i>
+        </button>
+
+        <div id="hotel-panel" class="hidden px-4 py-3.5 border-t border-muji-line space-y-2.5 text-sm">
+          <div id="hotel-list-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 日期快速選擇橫向導航列 (D1 - D14) -->
+      <div class="sticky top-[62px] z-30 bg-muji-bg/95 backdrop-blur-sm py-2 -mx-4 px-4 border-b border-muji-line/70">
+        <div id="day-selector-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- 由 JS 動態生成 D1 ~ D14 按鈕 -->
+        </div>
+      </div>
+
+      <!-- 每日行程主卡片容器 -->
+      <div id="itinerary-days-container" class="space-y-6 pt-1">
+        <!-- 由 JS 動態渲染 D1 ~ D14 詳細行程 -->
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: 深度導覽 (DEEP GUIDE - 日系旅遊雜誌風)
+    ================================================================ -->
+    <section id="tab-guide" class="hidden space-y-5">
+      <div class="bg-muji-paper rounded-xl border border-muji-line p-5 shadow-muji">
+        <div class="text-xs tracking-[0.2em] uppercase text-muji-red font-bold mb-1">
+          CULTURAL & ARCHITECTURAL ESSAYS
+        </div>
+        <h2 class="font-serif text-2xl font-bold text-muji-ink">
+          <span class="zh-text">歐陸深度文化導覽誌</span>
+          <span class="en-text">In-Depth Destination Handbook</span>
+        </h2>
+        <p class="text-sm text-muji-sub mt-2 leading-relaxed">
+          <span class="zh-text">為同行親友編撰的隨身藝術與歷史手冊。從文藝復興濕壁畫到波希米亞哥德尖塔，深入了解每一座建築背後的工藝故事與冷知識。</span>
+          <span class="en-text">A curated cultural companion for our journey—exploring the history, architectural secrets, and hidden trivia of every landmark on our route.</span>
+        </p>
+
+        <!-- 城市快速篩選膠囊 -->
+        <div id="guide-city-filter" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-4 pt-3 border-t border-muji-line">
+          <!-- JS 動態生成 -->
+        </div>
+      </div>
+
+      <!-- 雜誌文章列表容器 -->
+      <div id="guide-articles-container" class="space-y-6">
+        <!-- JS 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: 匯率計算機 (FX CALCULATOR)
+    ================================================================ -->
+    <section id="tab-fx" class="hidden space-y-4">
+      <div class="bg-muji-paper rounded-xl border border-muji-line p-4 sm:p-5 shadow-muji">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muji-ink">
+              <span class="zh-text">旅途算式匯率計算機</span>
+              <span class="en-text">Travel Expression FX Calc</span>
+            </h2>
+            <p class="text-xs text-muji-sub mt-0.5">
+              <span class="zh-text">支援連續算式 (如 500+200*3) 按「=」自動換算港幣</span>
+              <span class="en-text">Supports math expressions (e.g. 500+200*3) & auto-converts to HKD</span>
+            </p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-muji-cream text-xs font-semibold text-muji-ink border border-muji-line">
+            HKD 基準
+          </span>
+        </div>
+
+        <!-- 固定匯率看板 -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <button onclick="selectFxCurrency('EUR')" id="fx-card-EUR" class="p-3 rounded-xl border-2 border-muji-red bg-muji-redSoft/50 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-muji-ink">🇪🇺 歐元 EUR</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-muji-red text-white font-semibold">選用中</span>
+            </div>
+            <div class="text-base font-bold text-muji-red mt-1">1 EUR = 8.44 HKD</div>
+            <div class="text-[11px] text-muji-sub">義大利 · 奧地利 Italy / Austria</div>
+          </button>
+
+          <button onclick="selectFxCurrency('CZK')" id="fx-card-CZK" class="p-3 rounded-xl border border-muji-line bg-muji-bg text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-muji-ink">🇨🇿 捷克克朗 CZK</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-muji-cream text-muji-sub font-semibold hidden" id="fx-badge-CZK">選用中</span>
+            </div>
+            <div class="text-base font-bold text-muji-ink mt-1">1 CZK = 0.34 HKD</div>
+            <div class="text-[11px] text-muji-sub">捷克布拉格 Czech Republic</div>
+          </button>
+        </div>
+
+        <!-- 計算機顯示螢幕 -->
+        <div class="bg-muji-bg rounded-xl border border-muji-line p-4 mb-4">
+          <div class="flex items-center justify-between text-xs text-muji-sub mb-1">
+            <span id="fx-mode-label">外幣算式輸入 (<span id="fx-active-code">EUR</span>)</span>
+            <button onclick="toggleFxDirection()" class="text-muji-red font-semibold underline flex items-center gap-1">
+              <i class="fa-solid fa-right-left"></i>
+              <span id="fx-dir-btn-text">切換為 HKD → EUR</span>
+            </button>
+          </div>
+
+          <!-- 算式輸入列 -->
+          <div id="calc-expression" class="text-right font-mono text-lg text-muji-sub min-h-[28px] break-all">
+            0
+          </div>
+
+          <!-- 算式小計結果 -->
+          <div class="flex items-baseline justify-between mt-1 pt-2 border-t border-muji-line/80">
+            <span class="text-xs font-bold uppercase tracking-wider text-muji-sub" id="calc-source-unit">EUR 總額</span>
+            <div class="text-right font-mono text-2xl sm:text-3xl font-bold text-muji-ink" id="calc-source-total">
+              0
+            </div>
+          </div>
+
+          <!-- 換算後目標金額 -->
+          <div class="flex items-baseline justify-between mt-2 pt-2 border-t border-dashed border-muji-line">
+            <span class="text-xs font-bold uppercase tracking-wider text-muji-red" id="calc-target-unit">≈ 港幣 HKD</span>
+            <div class="text-right font-mono text-3xl sm:text-4xl font-bold text-muji-red" id="calc-target-total">
+              0.00
+            </div>
+          </div>
+
+          <!-- 6人 / 3人 AA 平分快捷列 -->
+          <div class="mt-3 pt-2.5 border-t border-muji-line/80 flex items-center justify-between text-xs text-muji-sub">
+            <span>
+              <span class="zh-text">同行平分參考：</span>
+              <span class="en-text">Split per person:</span>
+            </span>
+            <div class="flex gap-3 font-semibold text-muji-ink">
+              <span>÷6人: <strong id="split-6" class="text-muji-sage">0.0</strong> HKD</span>
+              <span>÷3人: <strong id="split-3" class="text-muji-sage">0.0</strong> HKD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 計算機按鍵盤 -->
+        <div class="grid grid-cols-4 gap-2 select-none font-mono text-xl font-semibold">
+          <button onclick="calcClear()" class="calc-btn py-3.5 rounded-xl bg-muji-redSoft text-muji-red border border-muji-red/20">C</button>
+          <button onclick="calcAppend('(')" class="calc-btn py-3.5 rounded-xl bg-muji-cream text-muji-ink border border-muji-line">(</button>
+          <button onclick="calcAppend(')')" class="calc-btn py-3.5 rounded-xl bg-muji-cream text-muji-ink border border-muji-line">)</button>
+          <button onclick="calcBackspace()" class="calc-btn py-3.5 rounded-xl bg-muji-cream text-muji-ink border border-muji-line"><i class="fa-solid fa-delete-left"></i></button>
+
+          <button onclick="calcAppend('7')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">7</button>
+          <button onclick="calcAppend('8')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">8</button>
+          <button onclick="calcAppend('9')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">9</button>
+          <button onclick="calcAppend('/')" class="calc-btn py-3.5 rounded-xl bg-muji-cream text-muji-red border border-muji-line">÷</button>
+
+          <button onclick="calcAppend('4')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">4</button>
+          <button onclick="calcAppend('5')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">5</button>
+          <button onclick="calcAppend('6')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">6</button>
+          <button onclick="calcAppend('*')" class="calc-btn py-3.5 rounded-xl bg-muji-cream text-muji-red border border-muji-line">×</button>
+
+          <button onclick="calcAppend('1')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">1</button>
+          <button onclick="calcAppend('2')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">2</button>
+          <button onclick="calcAppend('3')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">3</button>
+          <button onclick="calcAppend('-')" class="calc-btn py-3.5 rounded-xl bg-muji-cream text-muji-red border border-muji-line">−</button>
+
+          <button onclick="calcAppend('0')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">0</button>
+          <button onclick="calcAppend('.')" class="calc-btn py-3.5 rounded-xl bg-muji-paper text-muji-ink border border-muji-line shadow-sm">.</button>
+          <button onclick="calcEvaluate(true)" class="calc-btn py-3.5 rounded-xl bg-muji-red text-white shadow-sm font-bold">=</button>
+          <button onclick="calcAppend('+')" class="calc-btn py-3.5 rounded-xl bg-muji-cream text-muji-red border border-muji-line">+</button>
+        </div>
+
+        <!-- 快捷金額參考表 -->
+        <div class="mt-5 pt-4 border-t border-muji-line">
+          <div class="text-xs font-bold text-muji-sub mb-2">
+            <span class="zh-text">常用金額速查表 (EUR 歐元 / CZK 克朗 → HKD 港幣)</span>
+            <span class="en-text">Quick Reference Cheat Sheet</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-muji-bg p-2.5 rounded-lg border border-muji-line space-y-1">
+              <div class="font-bold text-muji-ink mb-1">🇪🇺 EUR → HKD (×8.44)</div>
+              <div class="flex justify-between"><span>€10</span><span class="font-mono font-semibold">$84.4</span></div>
+              <div class="flex justify-between"><span>€25</span><span class="font-mono font-semibold">$211.0</span></div>
+              <div class="flex justify-between"><span>€50</span><span class="font-mono font-semibold">$422.0</span></div>
+              <div class="flex justify-between text-muji-red font-bold"><span>€70.01 (退稅門檻)</span><span class="font-mono">$590.9</span></div>
+              <div class="flex justify-between"><span>€100</span><span class="font-mono font-semibold">$844.0</span></div>
+            </div>
+            <div class="bg-muji-bg p-2.5 rounded-lg border border-muji-line space-y-1">
+              <div class="font-bold text-muji-ink mb-1">🇨🇿 CZK → HKD (×0.34)</div>
+              <div class="flex justify-between"><span>20 Kč (行李票)</span><span class="font-mono font-semibold">$6.8</span></div>
+              <div class="flex justify-between"><span>40 Kč (地鐵票)</span><span class="font-mono font-semibold">$13.6</span></div>
+              <div class="flex justify-between"><span>100 Kč (AE機場巴)</span><span class="font-mono font-semibold">$34.0</span></div>
+              <div class="flex justify-between"><span>500 Kč</span><span class="font-mono font-semibold">$170.0</span></div>
+              <div class="flex justify-between"><span>1,000 Kč</span><span class="font-mono font-semibold">$340.0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 4: 備忘錄 (MEMO - 支援網址自動轉換按鈕 & LocalStorage)
+    ================================================================ -->
+    <section id="tab-memo" class="hidden space-y-4">
+      <div class="bg-muji-paper rounded-xl border border-muji-line p-4 sm:p-5 shadow-muji">
+        <h2 class="font-serif text-xl font-bold text-muji-ink">
+          <span class="zh-text">隨身旅途備忘錄</span>
+          <span class="en-text">Smart Travel Memo Pad</span>
+        </h2>
+        <p class="text-xs text-muji-sub mt-1">
+          <span class="zh-text">自動儲存在本機瀏覽器。貼上任何餐廳、門票或地圖網址（https://...），會自動轉換成可點擊按鈕。</span>
+          <span class="en-text">Saved locally on your device. Any pasted URL (https://...) automatically converts into a tappable link button.</span>
+        </p>
+
+        <!-- 新增備忘表單 -->
+        <div class="mt-4 space-y-2.5">
+          <input
+            type="text"
+            id="memo-title-input"
+            placeholder="標題 Title（例如：米蘭平安夜餐廳訂位 / 門票連結）"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-muji-bg border border-muji-line text-base text-muji-ink focus:outline-none focus:border-muji-red"
+          />
+          <textarea
+            id="memo-body-input"
+            rows="3"
+            placeholder="輸入備忘內容或貼上網址 https://... / Enter notes or paste links..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-muji-bg border border-muji-line text-base text-muji-ink focus:outline-none focus:border-muji-red"
+          ></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="addMemoItem()" class="flex-1 py-3 px-4 rounded-xl bg-muji-red text-white font-bold text-base shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus"></i>
+              <span class="zh-text">儲存備忘</span>
+              <span class="en-text">Save Note</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 備忘卡片列表 -->
+      <div id="memo-list-container" class="space-y-3">
+        <!-- JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 5: 實用資訊與交通攻略 (INFO, TRANSIT TAP-TO-PAY, TAX, SOS)
+    ================================================================ -->
+    <section id="tab-info" class="hidden space-y-5">
+
+      <!-- 模組 A：各國巴士 / 地鐵 / 火車搭乘 & Apple Pay / 信用卡拍卡超詳細攻略 -->
+      <div class="bg-muji-paper rounded-xl border border-muji-line p-4 sm:p-5 shadow-muji">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="w-9 h-9 rounded-xl bg-muji-sage text-white flex items-center justify-center">
+            <i class="fa-solid fa-train-subway"></i>
+          </span>
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muji-ink">
+              <span class="zh-text">各國公交與拍卡搭乘全攻略</span>
+              <span class="en-text">Transit & Contactless Tap-to-Pay Guide</span>
+            </h2>
+            <p class="text-xs text-muji-sub">
+              <span class="zh-text">Apple Pay / 實體信用卡拍卡規則、行李票與查票防罰指南</span>
+              <span class="en-text">Apple Pay / Credit Card rules, luggage tickets & validation tips</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 6人同行黃金拍卡法則 -->
+        <div class="p-3.5 rounded-xl bg-muji-redSoft border border-muji-red/30 text-sm my-3">
+          <div class="font-bold text-muji-red flex items-center gap-1.5 mb-1">
+            <i class="fa-solid fa-credit-card"></i>
+            <span class="zh-text">六人同行拍卡鐵則：一人一卡（不可幫別人代拍）</span>
+            <span class="en-text">Golden Rule for 6 Pax: 1 Card/Device per Person</span>
+          </div>
+          <p class="text-muji-ink text-xs leading-relaxed">
+            <span class="zh-text">在羅馬、米蘭、維也納使用 Apple Pay 或感應式信用卡入閘時，系統以「卡號裝置識別碼」計算個人車資。<strong>同一張卡或同一部手機絕對不能連續刷兩次幫親友入閘</strong>（第二次會顯示錯誤或重複扣款且無效，遇查票會被視為逃票重罰）。請每位親友各自用自己的手機 Apple Pay 或實體卡獨立拍卡！</span>
+            <span class="en-text">In Rome, Milan, and Vienna, contactless gates track individual Device Account Numbers. <strong>Never tap the same phone or card twice for a companion</strong>—each of the 6 travelers must use their own separate card or Apple Pay device.</span>
+          </p>
+        </div>
+
+        <div id="transit-guides-container" class="space-y-4 mt-3">
+          <!-- JS 動態生成義/奧/捷詳細搭車攻略 -->
+        </div>
+      </div>
+
+      <!-- 模組 B：退稅全攻略 (D7 Outlet & D14 布拉格機場) -->
+      <div class="bg-muji-paper rounded-xl border border-muji-line p-4 sm:p-5 shadow-muji">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-9 h-9 rounded-xl bg-muji-ochre text-white flex items-center justify-center">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </span>
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muji-ink">
+              <span class="zh-text">歐盟退稅操作全攻略</span>
+              <span class="en-text">EU VAT Tax Refund Procedure</span>
+            </h2>
+            <p class="text-xs text-muji-sub">
+              <span class="zh-text">義大利 OTELLO 紙本單 · D14 布拉格機場 T1 離境流程</span>
+              <span class="en-text">Italy OTELLO Forms · D14 Prague Airport T1 Customs</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-muji-bg border border-muji-line">
+            <div class="font-bold text-muji-ink mb-1">
+              <span class="zh-text">① 購物開單階段（尤其 D7 米蘭 Serravalle Outlet）</span>
+              <span class="en-text">① At the Store (Especially D7 Serravalle Outlet)</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-1 text-muji-sub text-xs leading-relaxed">
+              <li>
+                <span class="zh-text"><strong>不在 Outlet 現場排隊退現金</strong>，省下時間專心購物，且信用卡退款匯率與實際到手金額最高。</span>
+                <span class="en-text"><strong>Skip cash refund queues at the Outlet</strong>; save shopping time and get better rates via Credit Card Refund.</span>
+              </li>
+              <li>
+                <span class="zh-text">義大利單店單筆結帳滿 <strong>€70.01</strong>，出示護照（或清晰的護照首頁照片），要求店員開立<strong>「退回信用卡 Credit Card Refund」完整紙本退稅單</strong>（勿只拿手機條碼）。</span>
+                <span class="en-text">Spend over <strong>€70.01</strong> per store in Italy; request a <strong>complete paper Tax-Free form with Credit Card Refund</strong> (do not rely solely on mobile barcodes).</span>
+              </li>
+              <li>
+                <span class="zh-text">當場核對：<strong>護照號碼、英文姓名拼寫、義大利 OTELLO 申請碼（Request Code）</strong>是否已印在單上。</span>
+                <span class="en-text">Verify on the spot: <strong>Passport number, English spelling, and Italian OTELLO Request Code</strong> are printed on the form.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-muji-redSoft/60 border border-muji-red/30">
+            <div class="font-bold text-muji-red mb-1">
+              <span class="zh-text">② 離境蓋章階段（D14 布拉格機場 Terminal 1）</span>
+              <span class="en-text">② Departure Customs Stamp (D14 Prague Airport T1)</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-1.5 text-muji-ink text-xs leading-relaxed">
+              <li>
+                <span class="zh-text"><strong>時間預留：</strong>非捷克（義大利／奧地利）人工海關蓋章可能需時較長，建議 <strong>10:15–10:30 抵達布拉格機場</strong>，先辦退稅再托運行李。</span>
+                <span class="en-text"><strong>Arrive Early (10:15–10:30):</strong> Non-Czech customs stamping takes time. Complete tax refund validation BEFORE checking in luggage.</span>
+              </li>
+              <li>
+                <span class="zh-text"><strong>步驟一（捷克本地 EvDPH 稅單）：</strong>先到海關旁的 <strong>自助機 Kiosk</strong> 掃描護照、登機證／行程單與收據條碼取得電子憑條（不可跳過此步直接排人工）。</span>
+                <span class="en-text"><strong>Step 1 (Czech EvDPH forms):</strong> Scan passport, flight & receipt barcode at the <strong>Customs Kiosk</strong> first (mandatory before counter).</span>
+              </li>
+              <li>
+                <span class="zh-text"><strong>步驟二（義大利／奧地利紙本稅單）：</strong>布拉格機場不能直接電子掃描義奧稅單，必須排隊找捷克海關<strong>人工蓋實體海關章</strong>，蓋完章後投入對應退稅公司（Global Blue / Planet）郵筒。</span>
+                <span class="en-text"><strong>Step 2 (Italy/Austria paper forms):</strong> Must queue at the <strong>Manual Customs Desk for a physical ink stamp</strong>, then drop forms in the refund mailbox.</span>
+              </li>
+              <li>
+                <span class="zh-text"><strong>退稅商品切勿提前托運：</strong>海關人員有權要求開箱檢查全新未拆封的退稅商品。</span>
+                <span class="en-text"><strong>Keep tax-free goods in carry-on/un-checked bags</strong> until stamped, as customs officers may inspect unused items.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模組 C：緊急聯絡電話 (一鍵撥號) -->
+      <div class="bg-muji-paper rounded-xl border border-muji-line p-4 sm:p-5 shadow-muji">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-9 h-9 rounded-xl bg-muji-red text-white flex items-center justify-center">
+            <i class="fa-solid fa-phone-volume"></i>
+          </span>
+          <div>
+            <h2 class="font-serif text-xl font-bold text-muji-ink">
+              <span class="zh-text">緊急聯絡與領事保護</span>
+              <span class="en-text">Emergency & Consular Contacts</span>
+            </h2>
+            <p class="text-xs text-muji-sub">
+              <span class="zh-text">點擊號碼可直接撥打 · 歐盟全境通用緊急求救：112</span>
+              <span class="en-text">Tap to dial · Universal EU Emergency Number: 112</span>
+            </p>
+          </div>
+        </div>
+
+        <div id="emergency-contacts-container" class="space-y-2.5 text-sm">
+          <!-- JS 動態生成 -->
+        </div>
+      </div>
+
+      <!-- 模組 D：旅遊禁忌、防盜與出入境注意事項 -->
+      <div class="bg-muji-paper rounded-xl border border-muji-line p-4 sm:p-5 shadow-muji">
+        <h2 class="font-serif text-xl font-bold text-muji-ink mb-3">
+          <span class="zh-text">歐洲旅遊禁忌與實用提醒</span>
+          <span class="en-text">Travel Etiquette, Safety & Customs Rules</span>
+        </h2>
+        <div id="taboos-container" class="space-y-3 text-sm">
+          <!-- JS 動態生成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 底部無印極簡固定導航列 ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-50 bg-muji-paper/95 backdrop-blur-md border-t border-muji-line safe-pb shadow-mujiLg">
+    <div class="max-w-2xl mx-auto grid grid-cols-5">
+      <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-muji-red font-bold transition">
+        <i class="fa-regular fa-calendar-check text-lg"></i>
+        <span class="text-[11px] leading-tight">
+          <span class="zh-text">行程表</span>
+          <span class="en-text">Itinerary</span>
+        </span>
+      </button>
+
+      <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-muji-sub font-medium transition">
+        <i class="fa-solid fa-book-open text-lg"></i>
+        <span class="text-[11px] leading-tight">
+          <span class="zh-text">深度導覽</span>
+          <span class="en-text">Guide</span>
+        </span>
+      </button>
+
+      <button onclick="switchTab('fx')" id="nav-fx" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-muji-sub font-medium transition">
+        <i class="fa-solid fa-calculator text-lg"></i>
+        <span class="text-[11px] leading-tight">
+          <span class="zh-text">匯率計算</span>
+          <span class="en-text">FX Calc</span>
+        </span>
+      </button>
+
+      <button onclick="switchTab('memo')" id="nav-memo" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-muji-sub font-medium transition">
+        <i class="fa-regular fa-note-sticky text-lg"></i>
+        <span class="text-[11px] leading-tight">
+          <span class="zh-text">備忘錄</span>
+          <span class="en-text">Memo</span>
+        </span>
+      </button>
+
+      <button onclick="switchTab('info')" id="nav-info" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-muji-sub font-medium transition">
+        <i class="fa-solid fa-circle-info text-lg"></i>
+        <span class="text-[11px] leading-tight">
+          <span class="zh-text">交通資訊</span>
+          <span class="en-text">Transit & Info</span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 輕量提示框 Toast (取代 alert) ==================== -->
+  <div id="muji-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-muji-ink text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    已儲存
+  </div>
+
+  <!-- ==================== 完整資料與應用程式邏輯 (JavaScript) ==================== -->
+  <script>
+    /* ============================================================================
+       1. 住宿資料 (嚴格不含任何價格)
+    ============================================================================ */
+    const ACCOMMODATIONS = [
+      {
+        dates: "12/20 – 12/22 (2晚 / 2 Nights)",
+        cityZh: "羅馬 Rome",
+        cityEn: "Rome, Italy",
+        name: "Rome Airbnb Apartment",
+        address: "Circonvallazione Trionfale, 36, Int. 6, 00195 Roma RM, Italy",
+        noteZh: "近梵蒂岡與地鐵 A 線 Ottaviano / Cipro 站",
+        noteEn: "Near Vatican & Metro Line A (Ottaviano / Cipro)"
+      },
+      {
+        dates: "12/22 – 12/24 (2晚 / 2 Nights)",
+        cityZh: "佛羅倫斯 Florence",
+        cityEn: "Florence, Italy",
+        name: "已預訂住宿 (XHS Booking)",
+        address: "Florence City Center (地址待補 / Address TBC)",
+        noteZh: "建議確認靠近 Firenze S.M.Novella 車站步行範圍",
+        noteEn: "Confirm exact address near Firenze S.M.N. Station"
+      },
+      {
+        dates: "12/24 – 12/27 (3晚 / 3 Nights)",
+        cityZh: "米蘭 Milan",
+        cityEn: "Milan, Italy",
+        name: "Milan Apartment (新址)",
+        address: "Via Natale Battaglia, 35, 20127 Milano MI, Italy",
+        noteZh: "12/24 15:00後入住 · 12/27 07:00退房（近 M2 綠線 Udine/Lambrate）",
+        noteEn: "Check-in 15:00 (24/12) · Check-out 07:00 (27/12)"
+      },
+      {
+        dates: "12/27 (1晚 / 1 Night)",
+        cityZh: "夜火車 Nightjet",
+        cityEn: "ÖBB Nightjet NJ 40236",
+        name: "Venezia S. Lucia → Wien Hbf",
+        address: "Venezia Santa Lucia Station, 30121 Venezia VE, Italy",
+        noteZh: "21:05 發車 → 次日 07:58 抵達維也納中央車站",
+        noteEn: "Departs 21:05 → Arrives Vienna Hbf 07:58 (+1)"
+      },
+      {
+        dates: "12/28 – 12/30 (2晚 / 2 Nights)",
+        cityZh: "維也納 Vienna",
+        cityEn: "Vienna, Austria",
+        name: "Ibis Wien Mariahilf",
+        address: "Mariahilfer Gürtel 22-24, 1060 Wien, Austria",
+        noteZh: "步行可達 Westbahnhof 與地鐵 U3/U6 站",
+        noteEn: "Steps from Westbahnhof & U3/U6 Metro lines"
+      },
+      {
+        dates: "12/30 – 01/01 (2晚 / 2 Nights)",
+        cityZh: "布拉格 Prague",
+        cityEn: "Prague, Czechia",
+        name: "Prague Airbnb Apartment",
+        address: "Nádražní 3385/9, 150 00 Praha 5-Smíchov, Czechia",
+        noteZh: "地鐵 B 線 (黃線) Anděl 站出站步行 5–7 分鐘",
+        noteEn: "5–7 mins walk from Metro Line B (Anděl Station)"
+      },
+      {
+        dates: "01/01 – 01/02 (1晚 / 1 Night · 3人入住)",
+        cityZh: "布拉格 Prague",
+        cityEn: "Prague, Czechia",
+        name: "Botanique Hotel Prague (含早餐 / Incl. Breakfast)",
+        address: "Sokolovská 11, 186 00 Praha 8-Karlín, Czechia",
+        noteZh: "近 Florenc 交通樞紐，1/2 早上集合搭乘 Airport Express",
+        noteEn: "Near Florenc hub; convenient for Airport Express on 2 Jan"
+      }
+    ];
+
+    /* ============================================================================
+       2. 14天完整每日行程資料 (時間更鬆動預留緩衝、交通與重要事項醒目標示)
+    ============================================================================ */
+    const ITINERARY_DAYS = [
+      {
+        day: "D1",
+        date: "12/20 (日 / Sun)",
+        cityZh: "羅馬",
+        cityEn: "Rome",
+        weatherIcon: "fa-sun",
+        temp: "7°C – 14°C",
+        weatherZh: "晴朗微涼 · 乾燥舒適（建議洋蔥式穿搭與防風外套）",
+        weatherEn: "Crisp & Sunny · Dry (Layer up with a windproof coat)",
+        bullets: [
+          {
+            zh: "機場進市區：從 FCO 機場搭乘 Leonardo Express 直達火車（約32分鐘）至 Roma Termini，再轉乘地鐵 A 線（紅線往 Battistini 方向）至 Ottaviano 或 Cipro 站步行至住宿。",
+            en: "Airport Transfer: Take Leonardo Express train (32 mins) from FCO to Roma Termini, then Metro Line A (towards Battistini) to Ottaviano/Cipro."
+          },
+          {
+            zh: "納沃納廣場聖誕市集（12/1–1/6，09:00–01:00）免費入場，攤位多收現金，請備妥歐元零鈔。",
+            en: "Piazza Navona Christmas Market (09:00–01:00): Free entry; bring Euro cash for street snacks and crafts."
+          }
+        ],
+        events: [
+          {
+            id: "d1-1",
+            time: "12:40 – 14:30",
+            critical: true,
+            titleZh: "抵達羅馬 FCO 機場 · 入境與前往市區",
+            titleEn: "Arrive Rome Fiumicino (FCO) · Immigration & Transfer",
+            descZh: "預留充裕時間領取行李與辦理入境，搭乘機場快線前往市區住宿放行李。",
+            descEn: "Allow generous buffer for baggage claim and immigration before heading to our Rome Airbnb.",
+            mapQuery: "Fiumicino Airport Rome",
+            foodQuery: ""
+          },
+          {
+            id: "d1-2",
+            time: "15:00 – 16:30",
+            critical: false,
+            titleZh: "羅馬住宿 Check-in 稍作整頓",
+            titleEn: "Rome Airbnb Check-in & Refresh",
+            descZh: "地址：Circonvallazione Trionfale, 36, Int. 6。檢查隨身防盜包與保暖衣物。",
+            descEn: "Address: Circonvallazione Trionfale, 36, Int. 6. Pack anti-theft cross-body bags.",
+            mapQuery: "Circonvallazione Trionfale 36 Rome",
+            foodQuery: "Trionfale Rome restaurants"
+          },
+          {
+            id: "d1-3",
+            time: "17:00 – 21:00",
+            critical: false,
+            titleZh: "羅馬經典夜遊：納沃納廣場市集 → 萬神殿外觀 → 特雷維噴泉 → 西班牙廣場",
+            titleEn: "Evening Walk: Piazza Navona Market → Pantheon → Trevi Fountain → Spanish Steps",
+            descZh: "全程步行串聯羅馬老城精華（彼此相距僅 8–12 分鐘步程），感受聖誕燈飾與街頭氛圍後搭地鐵 A 線回住宿。",
+            descEn: "Scenic evening stroll connecting Rome's historic piazzas (8–12 mins walk apart), then Metro Line A back.",
+            mapQuery: "Piazza Navona Rome",
+            foodQuery: "Piazza Navona Pantheon best food gelato"
+          }
+        ]
+      },
+      {
+        day: "D2",
+        date: "12/21 (一 / Mon)",
+        cityZh: "羅馬・梵蒂岡",
+        cityEn: "Rome & Vatican",
+        weatherIcon: "fa-cloud-sun",
+        temp: "6°C – 13°C",
+        weatherZh: "晴偶多雲 · 清晨較寒（07:00 出門請戴圍巾手套）",
+        weatherEn: "Partly Cloudy · Chilly morning (Wear scarf & gloves at 07:00)",
+        bullets: [
+          {
+            zh: "早起策略：教堂 07:00 開門，我們 07:10–07:25 抵達廣場幾乎免排隊；只參觀大殿（不登頂），09:30 前從容出來。",
+            en: "Early Bird Strategy: Basilica opens at 07:00; arriving by 07:10–07:25 avoids queues. Main Basilica only (no dome climb), exit by 09:30."
+          },
+          {
+            zh: "聖彼得廣場聖誕馬槽（Presepe）與巨型聖誕樹（12/8–1/6）免費參觀拍照。",
+            en: "St. Peter's Square Nativity scene & giant Christmas tree (Dec 8 – Jan 6) are free to admire."
+          },
+          {
+            zh: "服裝提醒：進入聖彼得大教堂男女皆須遮蓋肩膀與膝蓋（冬季穿長褲長外套即可）。",
+            en: "Dress Code: Shoulders and knees must be covered inside St. Peter's Basilica."
+          }
+        ],
+        events: [
+          {
+            id: "d2-1",
+            time: "07:10 – 09:30",
+            critical: true,
+            titleZh: "聖彼得廣場 & 聖彼得大教堂（早鳥免排隊場次）",
+            titleEn: "St. Peter's Square & Basilica (Early Morning Entry)",
+            descZh: "建議 06:50 從住宿步行出發，07:15 前抵達廣場安檢，欣賞晨光下的聖殤像與華蓋，09:30 前離開。",
+            descEn: "Leave apartment around 06:50 to reach security by 07:15. Admire Michelangelo's Pietà and exit by 09:30.",
+            mapQuery: "St. Peter's Basilica Vatican City",
+            foodQuery: "Borgo Pio Vatican breakfast coffee"
+          },
+          {
+            id: "d2-2",
+            time: "09:30 – 12:30",
+            critical: false,
+            titleZh: "梵蒂岡周邊早午餐、聖天使堡外觀漫步",
+            titleEn: "Brunch near Vatican & Castel Sant'Angelo Stroll",
+            descZh: "在 Borgo Pio 老街享用義式咖啡與午餐，預留充足時間休息並提早走向博物館入口。",
+            descEn: "Relaxed brunch along Via di Borgo Pio and walk early toward the Vatican Museums entrance.",
+            mapQuery: "Via di Borgo Pio Rome",
+            foodQuery: "Borgo Pio Rome best lunch"
+          },
+          {
+            id: "d2-3",
+            time: "12:45 安檢 (13:30 入場)",
+            critical: true,
+            titleZh: "梵蒂岡博物館 & 西斯汀禮拜堂（✅ 已預訂 13:30）",
+            titleEn: "Vatican Museums & Sistine Chapel (✅ Booked 13:30)",
+            descZh: "【緩衝提醒】原定 13:00 安檢，建議 12:45 提前抵達 Viale Vaticano 入口排隊核對預約單與護照，13:30 準時入場。",
+            descEn: "【Buffer Time】Arrive at Viale Vaticano entrance by 12:45 (15 mins earlier buffer) with passports & vouchers for 13:30 entry.",
+            mapQuery: "Vatican Museums Entrance Viale Vaticano",
+            foodQuery: "Prati Rome dinner restaurants"
+          }
+        ]
+      },
+      {
+        day: "D3",
+        date: "12/22 (二 / Tue)",
+        cityZh: "羅馬 → 佛羅倫斯",
+        cityEn: "Rome → Florence",
+        weatherIcon: "fa-cloud-rain",
+        temp: "5°C – 12°C",
+        weatherZh: "羅馬多雲 · 佛羅倫斯傍晚濕涼微雨（備摺疊傘）",
+        weatherEn: "Cloudy in Rome · Damp evening in Florence (Pack umbrella)",
+        bullets: [
+          {
+            zh: "【重要行李動線】住宿在西北（梵蒂岡）→ 鬥獸場在南邊 → Termini 車站在東邊；折返住宿來回需 60–75 分鐘！早上退房後務必直接把行李寄放在 Roma Termini。",
+            en: "【Crucial Luggage Route】Airbnb (NW) → Colosseum (S) → Termini (E). Returning to Airbnb wastes 60–75 mins! Check out early and store bags at Roma Termini first."
+          },
+          {
+            zh: "交通接駁：Termini 搭地鐵 B 線（藍線往 Laurentina）2站即達 Colosseo 站（出站即見鬥獸場），回程同樣搭 B 線 15–20 分鐘返抵 Termini。",
+            en: "Metro Route: Take Metro Line B (towards Laurentina) 2 stops from Termini to Colosseo; reverse after visit (15–20 mins)."
+          },
+          {
+            zh: "今日時間緊湊：古羅馬廣場與帕拉蒂尼山視體力與時間決定，12:15 務必準備離開鬥獸場區。",
+            en: "Tight Schedule: Roman Forum/Palatine Hill are optional depending on time; leave Colosseum area no later than 12:15."
+          }
+        ],
+        events: [
+          {
+            id: "d3-1",
+            time: "07:00 – 07:45",
+            critical: true,
+            titleZh: "退房 → 前往 Roma Termini 寄放全部行李",
+            titleEn: "Check-out → Store Luggage at Roma Termini",
+            descZh: "請務必於 07:00 準時退房出發（搭地鐵 A 線至 Termini），07:45 前完成行李寄存並搭 B 線前往鬥獸場。",
+            descEn: "Check out at 07:00 sharp, take Metro Line A to Termini, store bags by 07:45, then take Line B to Colosseo.",
+            mapQuery: "Roma Termini Left Luggage",
+            foodQuery: ""
+          },
+          {
+            id: "d3-2",
+            time: "08:00 安檢 (08:45 入場)",
+            critical: true,
+            titleZh: "古羅馬鬥獸場 Colosseum（✅ 已預訂 08:45 COLOSSEO 24H）",
+            titleEn: "Colosseum Entry (✅ Booked 08:45 COLOSSEO 24H)",
+            descZh: "【緩衝提醒】提前於 08:00–08:10 抵達團體/預約安檢口，備妥護照核對實名制門票。12:15 前結束參觀直接搭地鐵 B 線回 Termini。",
+            descEn: "【Buffer Time】Arrive at security by 08:00–08:10 with passports for ID check. Exit by 12:15 sharp for Metro Line B to Termini.",
+            mapQuery: "Colosseum Rome",
+            foodQuery: "Roma Termini Mercato Centrale food"
+          },
+          {
+            id: "d3-3",
+            time: "14:30 到站 (15:50 發車)",
+            critical: true,
+            titleZh: "高鐵：Roma Termini → Firenze S.M.Novella（✅ 已訂）",
+            titleEn: "High-Speed Train: Roma Termini → Firenze S.M.N. (✅ Booked)",
+            descZh: "【緩衝提醒】14:30 前返抵 Termini 取回行李、買車上簡餐，留意大螢幕月台號碼（通常發車前 15–20 分鐘公布），15:50 發車、17:31 抵達佛羅倫斯。",
+            descEn: "【Buffer Time】Retrieve bags by 14:30, watch departure boards for platform track, depart 15:50 and arrive Florence at 17:31.",
+            mapQuery: "Firenze Santa Maria Novella",
+            foodQuery: "Firenze Santa Maria Novella dinner bisteccheria"
+          }
+        ]
+      },
+      {
+        day: "D4",
+        date: "12/23 (三 / Wed)",
+        cityZh: "佛羅倫斯",
+        cityEn: "Florence",
+        weatherIcon: "fa-cloud-sun",
+        temp: "4°C – 11°C",
+        weatherZh: "多雲時晴 · 體感濕冷（老城石板路多，穿防滑好走鞋）",
+        weatherEn: "Partly Sunny · Chilly damp air (Wear sturdy walking shoes)",
+        bullets: [
+          {
+            zh: "佛羅倫斯舊城區景點極為集中，全日以步行為主，無需頻繁搭車。",
+            en: "Florence's historic center is compact and best explored entirely on foot."
+          },
+          {
+            zh: "聖母百花大教堂只參觀外觀與免費大殿內部（已取消登頂），排隊進入大殿安檢約需 20–30 分鐘。",
+            en: "Florence Duomo: Exterior & free Cathedral nave only (dome climb cancelled); expect 20–30 mins security queue."
+          },
+          {
+            zh: "米開朗基羅廣場改為「彈性可選」：烏菲茲美術館出來已約 18:30–19:00，視當日體力決定是否搭公車上山看夜景或直接吃牛排晚餐。",
+            en: "Piazzale Michelangelo is optional: After Uffizi (18:30–19:00), decide based on energy whether to take Bus 12/13 up or head straight to dinner."
+          }
+        ],
+        events: [
+          {
+            id: "d4-1",
+            time: "08:00 到場 (08:30 入場)",
+            critical: true,
+            titleZh: "學院美術館 Galleria dell'Accademia（✅ 已預訂 08:30）",
+            titleEn: "Galleria dell'Accademia — David (✅ Booked 08:30)",
+            descZh: "【緩衝提醒】08:00 抵達預約通道換票安檢，一早入場人潮最少，近距離欣賞米開朗基羅真跡《大衛像》。",
+            descEn: "【Buffer Time】Reach priority queue by 08:00 to admire Michelangelo's original David before crowds arrive.",
+            mapQuery: "Galleria dell'Accademia Florence",
+            foodQuery: "Via Ricasoli Florence cafe breakfast"
+          },
+          {
+            id: "d4-2",
+            time: "10:00 – 15:15",
+            critical: false,
+            titleZh: "聖母百花大教堂 Duomo → 領主廣場 → 老橋周邊午餐漫步",
+            titleEn: "Florence Cathedral (Duomo) → Piazza della Signoria → Ponte Vecchio Lunch",
+            descZh: "欣賞洗禮堂「天堂之門」與布魯內萊斯基穹頂，中午品嚐佛羅倫斯牛肚包或托斯卡納料理，15:15 前往烏菲茲方向移動。",
+            descEn: "Admire the Baptistery's Gates of Paradise and Duomo exterior, enjoy Tuscan lunch, and head toward Uffizi by 15:15.",
+            mapQuery: "Cathedral of Santa Maria del Fiore Florence",
+            foodQuery: "Mercato Centrale Florence lunch panini"
+          },
+          {
+            id: "d4-3",
+            time: "15:30 到場 (16:00 入場)",
+            critical: true,
+            titleZh: "烏菲茲美術館 Uffizi Gallery（✅ 已預訂 16:00）",
+            titleEn: "Uffizi Gallery Entry (✅ Booked 16:00)",
+            descZh: "【緩衝提醒】提前於 15:30–15:40 抵達 Door 3 預約入口兌換實體票與安檢，欣賞波提切利《維納斯的誕生》與《春》。約 18:30 離館。",
+            descEn: "【Buffer Time】Arrive at Door 3 by 15:30–15:40 to exchange vouchers & clear security. Exit around 18:30.",
+            mapQuery: "Uffizi Gallery Florence",
+            foodQuery: "Florence Bistecca alla Fiorentina best restaurant"
+          },
+          {
+            id: "d4-4",
+            time: "19:00 – 21:00",
+            critical: false,
+            titleZh: "（可選）米開朗基羅廣場夜景 / 佛羅倫斯T骨牛排晚餐",
+            titleEn: "(Optional) Piazzale Michelangelo Night View / Florentine Steak Dinner",
+            descZh: "平安夜前夕餐廳容易客滿，建議提前預訂晚餐座位。",
+            descEn: "Restaurants get busy on Christmas Eve's eve; advance dinner reservation is recommended.",
+            mapQuery: "Piazzale Michelangelo Florence",
+            foodQuery: "Trattoria ZaZa Florence"
+          }
+        ]
+      },
+      {
+        day: "D5",
+        date: "12/24 (四 / Thu · 平安夜)",
+        cityZh: "佛羅倫斯 → 米蘭",
+        cityEn: "Florence → Milan",
+        weatherIcon: "fa-smog",
+        temp: "1°C – 7°C",
+        weatherZh: "米蘭濕冷有薄霧 · 注意保暖防風（平安夜許多餐廳提早打烊）",
+        weatherEn: "Chilly & Misty in Milan · Bundle up (Many eateries close early on Christmas Eve)",
+        bullets: [
+          {
+            zh: "【今日最高優先級動線】10:51 抵達 Milano Centrale 後，立刻把全部行李寄放在 Centrale 車站（KiPoint），直接到站外搭計程車前往感恩聖母堂（車程約 12–15 分鐘）！千萬不要先去新住宿放行李，否則絕對趕不上入場。",
+            en: "【Top Priority Route】Arrive Milano Centrale at 10:51 → Immediately store all bags at Centrale → Take taxis directly to Santa Maria delle Grazie (12–15 mins). Do NOT go to the apartment first!"
+          },
+          {
+            zh: "《最後的晚餐》嚴格實名制且逾時不候：已訂 12:15 場次，務必 11:30–11:45 前帶齊 6 本護照到售票處換票。",
+            en: "The Last Supper strictly enforces ID & time: Booked for 12:15; arrive by 11:30–11:45 with all 6 passports."
+          },
+          {
+            zh: "14:15 參觀結束後，回 Centrale 取行李，再搭地鐵 M2 綠線到 Udine / Lambrate 站步行至新住宿（15:00 後入住），不需要搭的士。",
+            en: "After 14:15, retrieve bags at Centrale and take Metro M2 (Green Line) to Udine/Lambrate for check-in after 15:00."
+          }
+        ],
+        events: [
+          {
+            id: "d5-1",
+            time: "08:10 到站 (08:55 發車)",
+            critical: true,
+            titleZh: "高鐵 Frecciarossa 9512：Firenze S.M.N. → Milano Centrale（✅ 已訂）",
+            titleEn: "Frecciarossa 9512: Florence → Milano Centrale (✅ Booked)",
+            descZh: "【緩衝提醒】08:10 前抵達佛羅倫斯車站月台候車，08:55 發車，10:51 準時抵達米蘭中央車站。",
+            descEn: "【Buffer Time】Reach Florence station platform by 08:10; departs 08:55 and arrives Milano Centrale at 10:51.",
+            mapQuery: "Milano Centrale Railway Station",
+            foodQuery: ""
+          },
+          {
+            id: "d5-2",
+            time: "10:51 – 11:30",
+            critical: true,
+            titleZh: "Centrale 寄放行李 → 直接搭兩輛的士直奔感恩聖母堂",
+            titleEn: "Store Bags at Centrale → Direct Taxis to Santa Maria delle Grazie",
+            descZh: "6人分乘兩輛白色官方計程車（Piazza Duca d'Aosta 排班處），車程約 15 分鐘直達教堂門口。",
+            descEn: "Take 2 official white taxis from Piazza Duca d'Aosta taxi stand (approx. 15 mins ride).",
+            mapQuery: "Santa Maria delle Grazie Milan",
+            foodQuery: ""
+          },
+          {
+            id: "d5-3",
+            time: "11:35 報到 (12:15 入場)",
+            critical: true,
+            titleZh: "感恩聖母堂《最後的晚餐》（✅ 已訂 12:15 · 務必帶護照）",
+            titleEn: "The Last Supper — Santa Maria delle Grazie (✅ Booked 12:15 · Passports)",
+            descZh: "【緩衝提醒】11:35–11:45 前務必抵達售票處核對護照姓名換實體票，12:15 入場欣賞達文西真跡（每批限時 15 分鐘）。",
+            descEn: "【Buffer Time】Present passports at ticket office by 11:35–11:45 for 12:15 entry (strict 15-min viewing window).",
+            mapQuery: "Cenacolo Vinciano Milan",
+            foodQuery: "Corso Magenta Milan cafe lunch"
+          },
+          {
+            id: "d5-4",
+            time: "14:15 – 15:20",
+            critical: false,
+            titleZh: "回 Centrale 取行李 → 搭 M2 綠線赴新址 Check-in",
+            titleEn: "Collect Bags at Centrale → Metro M2 to Apartment Check-in",
+            descZh: "搭 M2 綠線往 Gessate / Cologno Nord 方向至 Udine 或 Lambrate 站，前往 Via Natale Battaglia, 35（15:00後入住）。",
+            descEn: "Take Metro M2 to Udine or Lambrate; check in at Via Natale Battaglia, 35 (after 15:00).",
+            mapQuery: "Via Natale Battaglia 35 Milano",
+            foodQuery: ""
+          },
+          {
+            id: "d5-5",
+            time: "15:30 後入場",
+            critical: true,
+            titleZh: "米蘭大教堂 Combo Lift（✅ 已購票）→ 拱廊 → 大教堂廣場聖誕市集",
+            titleEn: "Duomo di Milano Combo Lift (✅ Booked 15:30+) → Galleria → Christmas Market",
+            descZh: "搭電梯登上大教堂屋頂露台俯瞰米蘭夕陽，逛埃馬努埃萊二世拱廊與 Piazza Duomo 聖誕市集（09:00–21:00）。晚上享用平安夜晚餐（需提前預訂）。",
+            descEn: "Take the elevator to Duomo terraces, stroll Galleria Vittorio Emanuele II & Piazza Duomo Market. Pre-booked Christmas Eve dinner.",
+            mapQuery: "Duomo di Milano",
+            foodQuery: "Duomo Milan dinner restaurants"
+          }
+        ]
+      },
+      {
+        day: "D6",
+        date: "12/25 (五 / Fri · 聖誕節)",
+        cityZh: "米蘭",
+        cityEn: "Milan",
+        weatherIcon: "fa-cloud",
+        temp: "1°C – 6°C",
+        weatherZh: "陰冷微霧 · 聖誕節當日街頭安靜（留意保暖）",
+        weatherEn: "Overcast & Cold · Quiet Christmas Day streets",
+        bullets: [
+          {
+            zh: "12/25 聖誕節正日：感恩聖母堂閉館、米蘭大教堂露台關閉、絕大多數百貨與餐廳休息。",
+            en: "Dec 25 Christmas Day: Last Supper & Duomo Terraces are closed; most shops and restaurants are shut."
+          },
+          {
+            zh: "今日適合輕鬆慢遊：斯福爾扎古堡外圍公園（Parco Sempione）、布雷拉區街拍、大教堂廣場市集或於住宿烹調溫馨聖誕餐。",
+            en: "Ideal for a slow pace: Parco Sempione, Sforza Castle courtyards, Brera stroll, or cooking a cozy meal at the apartment."
+          }
+        ],
+        events: [
+          {
+            id: "d6-1",
+            time: "10:30 – 17:00",
+            critical: false,
+            titleZh: "米蘭聖誕日悠閒漫步：斯福爾扎古堡 & 森皮奧內公園 & 布雷拉街區",
+            titleEn: "Christmas Day Leisurely Stroll: Sforza Castle, Parco Sempione & Brera",
+            descZh: "無趕車壓力的一天，可提前一天（12/24）在超市採買早餐與聖誕晚餐食材，或事先預訂少數聖誕營業餐廳。",
+            descEn: "A relaxed, unhurried day. Stock up on groceries on Dec 24 or book one of the few restaurants open on Christmas Day.",
+            mapQuery: "Castello Sforzesco Milan",
+            foodQuery: "Brera Milan open Christmas restaurants"
+          }
+        ]
+      },
+      {
+        day: "D7",
+        date: "12/26 (六 / Sat · 聖斯蒂芬節)",
+        cityZh: "米蘭・Serravalle Outlet",
+        cityEn: "Milan · Serravalle Outlet",
+        weatherIcon: "fa-cloud-sun",
+        temp: "2°C – 8°C",
+        weatherZh: "晴冷舒適 · 戶外 Outlet 步行區較空曠有風",
+        weatherEn: "Crisp & Bright · Open-air outlet walkways can be breezy",
+        bullets: [
+          {
+            zh: "交通動線：09:05 從住宿出發 → 搭 M2 綠線到 Lanza 或 Cadorna 站，轉 M1 紅線到 Cairoli 站（全程預留 35–40 分鐘）。",
+            en: "Transit Route: Leave apartment at 09:05 → Metro M2 to Lanza/Cadorna → Transfer M1 to Cairoli (allow 35–40 mins)."
+          },
+          {
+            zh: "【重要退稅策略】一律不在 Outlet 現場排隊退現金！每店結帳滿 €70.01 請店員開「退回信用卡 Credit Card Refund」完整紙本退稅單，核對護照號、英文姓名與 OTELLO 碼，全部集中到 D14 布拉格機場處理。",
+            en: "【Tax Refund Strategy】Do NOT queue for cash refunds at the Outlet! For purchases >€70.01 per store, request a complete paper Credit Card Refund form with OTELLO code to process at Prague Airport on D14."
+          },
+          {
+            zh: "12/26 為義大利國定假日，高速公路車流可能較多，回程後早點收拾行李（明早 07:00 退房）。",
+            en: "Dec 26 is an Italian public holiday (St. Stephen's Day); traffic may be heavier. Pack early tonight for tomorrow's 07:00 check-out."
+          }
+        ],
+        events: [
+          {
+            id: "d7-1",
+            time: "09:25 到場 (10:00 發車)",
+            critical: true,
+            titleZh: "Serravalle Outlet 穿梭巴士集合：Largo Cairoli 18（✅ 已訂）",
+            titleEn: "Serravalle Outlet Shuttle Bus: Largo Cairoli 18 (✅ Booked 10:00)",
+            descZh: "【緩衝提醒】09:05 從酒店搭地鐵出發，09:25–09:35 抵達 Largo Cairoli 18（米蘭遊客中心前）報到上車，10:00 準時發車。",
+            descEn: "【Buffer Time】Depart apartment at 09:05 via Metro; check in at Largo Cairoli 18 by 09:25–09:35 for 10:00 departure.",
+            mapQuery: "Largo Cairoli 18 Milano",
+            foodQuery: ""
+          },
+          {
+            id: "d7-2",
+            time: "11:00 – 17:50",
+            critical: false,
+            titleZh: "Serravalle Designer Outlet 全日購物（記得開紙本信用卡退稅單）",
+            titleEn: "Serravalle Designer Outlet Shopping (Request Paper Tax-Free Forms)",
+            descZh: "全歐最大名品折扣村之一，建議先領取 VIP 額外九折卡，每筆滿 €70.01 務必核對紙本退稅單上的護照號碼與 OTELLO 碼。",
+            descEn: "Claim VIP extra 10% pass upon arrival. Check passport number & OTELLO request code on every paper tax-free form over €70.01.",
+            mapQuery: "Serravalle Designer Outlet",
+            foodQuery: "Serravalle Designer Outlet restaurants"
+          },
+          {
+            id: "d7-3",
+            time: "18:00 候車 (18:15 回程)",
+            critical: true,
+            titleZh: "搭乘回程穿梭巴士返回米蘭市區（✅ 已訂 18:15）",
+            titleEn: "Return Shuttle Bus to Milan (✅ Booked 18:15)",
+            descZh: "【緩衝提醒】18:00 前回到巴士上車點集合，約 19:15–19:30 返抵米蘭市區，搭地鐵回酒店整理明早行李。",
+            descEn: "【Buffer Time】Return to bus boarding point by 18:00; arrives Milan around 19:15–19:30.",
+            mapQuery: "Largo Cairoli 18 Milano",
+            foodQuery: ""
+          }
+        ]
+      },
+      {
+        day: "D8",
+        date: "12/27 (日 / Sun)",
+        cityZh: "米蘭 → 威尼斯 → 夜火車赴維也納",
+        cityEn: "Milan → Venice → Nightjet to Vienna",
+        weatherIcon: "fa-water",
+        temp: "2°C – 8°C",
+        weatherZh: "威尼斯水岸濕冷 · 12月漲潮季（出發前查潮汐，建議穿防水靴）",
+        weatherEn: "Damp Lagoon Air · Dec Acqua Alta tide season (Wear waterproof boots)",
+        bullets: [
+          {
+            zh: "早班火車動線：07:00 準時退房 → 步行至 Udine/Lambrate 搭 M2 綠線直達 Centrale FS（約 12 分鐘），07:35 前到站候車。",
+            en: "Morning Train Route: Check out 07:00 sharp → Direct Metro M2 to Centrale FS (12 mins), arriving at station by 07:35."
+          },
+          {
+            zh: "威尼斯行李寄存：抵達 Venezia S. Lucia 後，直接將行李寄存在車站 1 號月台旁的 KiPoint 寄存處（輕裝遊水都，不拖箱走石橋）。",
+            en: "Venice Luggage Storage: Store all suitcases at KiPoint next to Platform 1 at Venezia S. Lucia—never drag luggage over Venice's stepped bridges."
+          },
+          {
+            zh: "夜火車登車：NJ 40236 於 21:05 發車，務必 20:15 取回行李、20:35 前到達月台核對車廂號碼，並隨身攜帶護照查驗。",
+            en: "Nightjet Boarding: NJ 40236 departs at 21:05. Pick up luggage by 20:15, reach platform by 20:35, and keep passports handy."
+          }
+        ],
+        events: [
+          {
+            id: "d8-1",
+            time: "07:00 退房 (08:14 發車)",
+            critical: true,
+            titleZh: "米蘭退房 → 高鐵：Milano Centrale → Venezia S. Lucia（✅ 已訂）",
+            titleEn: "Milan Check-out → Train: Milano Centrale → Venezia S. Lucia (✅ Booked)",
+            descZh: "【緩衝提醒】07:00 退房搭 M2 綠線，07:35 前抵 Centrale 車站，08:14 發車、10:42 抵達威尼斯本島火車站。",
+            descEn: "【Buffer Time】Check out 07:00, take M2 to Centrale by 07:35; train departs 08:14 and arrives Venice at 10:42.",
+            mapQuery: "Venezia Santa Lucia",
+            foodQuery: ""
+          },
+          {
+            id: "d8-2",
+            time: "11:15 – 20:00",
+            critical: false,
+            titleZh: "威尼斯本島漫遊：里亞托橋 → 聖馬可廣場 → 嘆息橋（已取消貢多拉）",
+            titleEn: "Venice Walking Tour: Rialto Bridge → St. Mark's Square → Bridge of Sighs",
+            descZh: "寄存行李後沿大運河步行或搭水上巴士前往里亞托橋與聖馬可廣場，品嚐威尼斯墨魚麵與 Cicchetti 小食。",
+            descEn: "Stroll along the Grand Canal to Rialto Bridge and Piazza San Marco; enjoy squid ink pasta & Venetian Cicchetti.",
+            mapQuery: "Piazza San Marco Venice",
+            foodQuery: "Venice Cicchetti Rialto best restaurants"
+          },
+          {
+            id: "d8-3",
+            time: "20:15 取行李 (21:05 發車)",
+            critical: true,
+            titleZh: "ÖBB 夜火車 NJ 40236：Venezia S. Lucia → Wien Hbf（✅ 已訂）",
+            titleEn: "ÖBB Nightjet NJ 40236: Venice → Vienna Hbf (✅ Booked 21:05)",
+            descZh: "【緩衝提醒】20:15 取回寄存行李，20:35 前至月台尋找臥鋪/包廂車廂，21:05 發車，次日 07:58 抵達維也納。",
+            descEn: "【Buffer Time】Retrieve luggage by 20:15, reach platform by 20:35; departs 21:05 and arrives Vienna Hbf at 07:58 (+1).",
+            mapQuery: "Venezia Santa Lucia",
+            foodQuery: ""
+          }
+        ]
+      },
+      {
+        day: "D9",
+        date: "12/28 (一 / Mon)",
+        cityZh: "維也納",
+        cityEn: "Vienna",
+        weatherIcon: "fa-snowflake",
+        temp: "-1°C – 4°C",
+        weatherZh: "寒冷偶有小雪 · 體感溫度低（需羽絨服與毛帽）",
+        weatherEn: "Cold with Light Snow Flurries · Wear down jacket & beanie",
+        bullets: [
+          {
+            zh: "抵達接駁：07:58 抵達 Wien Hbf 後，可搭地鐵 U1 轉 U3 或電車 18 號線前往 Ibis Wien Mariahilf（Mariahilfer Gürtel 22-24）先免費寄存行李。",
+            en: "Arrival Transfer: From Wien Hbf (07:58), take Metro U1→U3 or Tram 18 to Ibis Wien Mariahilf to drop luggage first."
+          },
+          {
+            zh: "美泉宮門票為「🟠 待訂」，若欲進入皇宮內部參觀建議提前官網預約時段；花園與凱旋門免費開放。",
+            en: "Schönbrunn Palace interior tickets are 🟠 Pending—book online in advance if touring rooms; gardens are free."
+          },
+          {
+            zh: "晚間體驗：維也納國家歌劇院站票（Standing Room）於演出前 80 分鐘於左側排隊開售，價格極親民。",
+            en: "Evening Tip: Vienna State Opera standing-room tickets go on sale 80 mins before curtain call."
+          }
+        ],
+        events: [
+          {
+            id: "d9-1",
+            time: "07:58 – 09:30",
+            critical: true,
+            titleZh: "抵達維也納中央車站 Wien Hbf → Ibis 酒店寄存行李",
+            titleEn: "Arrive Wien Hbf → Drop Luggage at Ibis Wien Mariahilf",
+            descZh: "在車站享用熱騰騰的奧地利早餐與咖啡，隨後前往 Mariahilfer Gürtel 22-24 寄存大件行李。",
+            descEn: "Grab hot Austrian coffee & pastries at Wien Hbf, then store bags at Ibis Wien Mariahilf.",
+            mapQuery: "Ibis Wien Mariahilf Mariahilfer Gürtel 22-24",
+            foodQuery: "Wien Hbf bakery breakfast"
+          },
+          {
+            id: "d9-2",
+            time: "10:30 – 14:30",
+            critical: false,
+            titleZh: "美泉宮 Schönbrunn Palace（花園 / 凱旋門 / 內部可選）",
+            titleEn: "Schönbrunn Palace & Imperial Gardens",
+            descZh: "從酒店搭地鐵 U4 綠線直達 Schönbrunn 站，漫步哈布斯堡夏宮花園與皇家聖誕市集餘韻。",
+            descEn: "Take Metro U4 straight to Schönbrunn station to explore the Habsburg summer palace and grounds.",
+            mapQuery: "Schönbrunn Palace Vienna",
+            foodQuery: "Schönbrunn Vienna traditional restaurant"
+          },
+          {
+            id: "d9-3",
+            time: "15:00 – 21:00",
+            critical: false,
+            titleZh: "聖斯蒂芬大教堂 Stephansdom → 格拉本大街 → 維也納國家歌劇院站票體驗",
+            titleEn: "St. Stephen's Cathedral → Graben → Vienna State Opera Standing Tickets",
+            descZh: "搭 U3 橘線至 Stephansplatz 參觀哥德式主座教堂，傍晚可排隊體驗金色大廳/國家歌劇院站票並品嚐維也納炸牛排。",
+            descEn: "Take U3 to Stephansplatz; admire St. Stephen's Cathedral, try Opera standing tickets, and enjoy Wiener Schnitzel.",
+            mapQuery: "St. Stephen's Cathedral Vienna",
+            foodQuery: "Figlmüller Wien Wiener Schnitzel"
+          }
+        ]
+      },
+      {
+        day: "D10",
+        date: "12/29 (二 / Tue)",
+        cityZh: "維也納",
+        cityEn: "Vienna",
+        weatherIcon: "fa-cloud-sun",
+        temp: "-1°C – 5°C",
+        weatherZh: "乾冷晴朗 · 適合皇宮與博物館區室內外穿插",
+        weatherEn: "Crisp & Dry · Great mix of indoor palaces & outdoor markets",
+        bullets: [
+          {
+            zh: "今日為星期二，納旭市場（Naschmarkt）正常營業（部分攤販年底休假），適合中午逛美食市集。",
+            en: "Today is Tuesday—Naschmarkt is open (some stalls on year-end break), great for a casual market lunch."
+          },
+          {
+            zh: "別忘了品嚐維也納百年咖啡館文化（如 Café Central 中央咖啡館或 Café Sacher 薩赫蛋糕）。",
+            en: "Experience Vienna's UNESCO-listed coffeehouse culture (Café Central or Café Sacher)."
+          }
+        ],
+        events: [
+          {
+            id: "d10-1",
+            time: "09:30 – 13:00",
+            critical: false,
+            titleZh: "霍夫堡皇宮 Hofburg & 英雄廣場 & 茜茜公主博物館",
+            titleEn: "Hofburg Imperial Palace, Heldenplatz & Sisi Museum",
+            descZh: "探索哈布斯堡王朝冬宮建築群與奧地利國家圖書館周邊。",
+            descEn: "Explore the winter residence of the Habsburg dynasty and Heldenplatz.",
+            mapQuery: "Hofburg Vienna",
+            foodQuery: "Cafe Central Vienna"
+          },
+          {
+            id: "d10-2",
+            time: "13:00 – 18:30",
+            critical: false,
+            titleZh: "納旭市場 Naschmarkt 午餐 → 博物館區 MuseumsQuartier 藝術漫步",
+            titleEn: "Naschmarkt Lunch → MuseumsQuartier (MQ) Cultural District",
+            descZh: "從霍夫堡步行至博物館區與卡爾廣場，傍晚找間百年咖啡館享用熱巧克力與蘋果捲，今晚整理行李準備明早跨境。",
+            descEn: "Walk from MQ to Naschmarkt for lunch, warm up with Apfelstrudel at a historic café, and pack for tomorrow.",
+            mapQuery: "Naschmarkt Vienna",
+            foodQuery: "Naschmarkt Vienna best food stalls"
+          }
+        ]
+      },
+      {
+        day: "D11",
+        date: "12/30 (三 / Wed)",
+        cityZh: "維也納 → 布拉格",
+        cityEn: "Vienna → Prague",
+        weatherIcon: "fa-snowflake",
+        temp: "-3°C – 2°C",
+        weatherZh: "布拉格嚴寒偶雪 · 路面易滑（務必穿防滑保暖靴）",
+        weatherEn: "Freezing in Prague with Snow · Wear insulated non-slip boots",
+        bullets: [
+          {
+            zh: "跨境巴士注意：RegioJet 07:45 從 Wien Hbf Südtiroler Platz 發車，09:50 停靠捷克 Brno 站時需下車檢查行李，務必 10:00 前回到車上。",
+            en: "Cross-Border Bus Note: RegioJet departs Wien Hbf at 07:45; at Brno stop (09:50), step off to verify luggage and re-board before 10:00."
+          },
+          {
+            zh: "【布拉格地鐵超重要提醒】12:30 抵達 Florenc 後，搭地鐵 B 線（黃線）直達 Anděl 站（約 10 分鐘不用轉車），出站步行 5–7 分鐘即達住宿。**大件行李超過尺寸必須加買半價行李票（20 CZK），布拉格查票員專抓觀光客未買行李票！**",
+            en: "【Prague Metro Alert】From Florenc, take Metro Line B (Yellow) direct to Anděl (10 mins). **Large suitcases require a separate 20 CZK half-fare luggage ticket—inspectors strictly fine tourists without it!**"
+          },
+          {
+            zh: "貨幣切換為「捷克克朗 CZK」（1 CZK ≈ 0.34 HKD），老城與瓦茨拉夫廣場聖誕市集開至 1/6（10:00–22:00）。",
+            en: "Currency switches to Czech Koruna (CZK) (1 CZK ≈ 0.34 HKD). Old Town & Wenceslas Square markets run until Jan 6."
+          }
+        ],
+        events: [
+          {
+            id: "d11-1",
+            time: "07:00 到站 (07:45 發車)",
+            critical: true,
+            titleZh: "RegioJet 跨國巴士：Vienna Hbf → Prague ÚAN Florenc（✅ 已訂）",
+            titleEn: "RegioJet Coach: Vienna Hbf → Prague Florenc (✅ Booked 07:45)",
+            descZh: "【緩衝提醒】07:00 前抵達 Wien Hbf Südtiroler Platz 巴士站放行李登車；09:50 Brno 中停下車確認行李；12:30 抵達布拉格 Florenc。",
+            descEn: "【Buffer Time】Arrive Wien Hbf Südtiroler Platz by 07:00; 09:50 Brno luggage check stop; arrive Prague Florenc at 12:30.",
+            mapQuery: "Wien Hbf Südtiroler Platz bus station",
+            foodQuery: ""
+          },
+          {
+            id: "d11-2",
+            time: "12:30 – 13:30",
+            critical: true,
+            titleZh: "Florenc 搭地鐵 B 線（記得買大件行李票）→ Anděl 住宿 Check-in",
+            titleEn: "Metro Line B (Buy Luggage Ticket!) → Anděl Airbnb Check-in",
+            descZh: "每人買車票外加一張 20 CZK 大件行李票，打卡進站直達 Anděl，步行 5–7 分鐘至 Nádražní 3385/9 放行李。",
+            descEn: "Buy 1 passenger ticket + 1 luggage ticket (20 CZK) per suitcase, validate before escalator, ride Line B to Anděl (Nádražní 3385/9).",
+            mapQuery: "Nádražní 3385/9 Praha 5",
+            foodQuery: "Andel Prague traditional Czech restaurant"
+          },
+          {
+            id: "d11-3",
+            time: "14:30 – 20:30",
+            critical: false,
+            titleZh: "老城廣場 Old Town Square + 天文鐘整點報時 → 雙聖誕市集夜景",
+            titleEn: "Old Town Square + Astronomical Clock → Twin Christmas Markets",
+            descZh: "欣賞整點天文鐘傀儡報時與泰恩教堂，品嚐熱紅酒 Svařák 與烤豬腳，步行串聯老城廣場與瓦茨拉夫廣場聖誕市集。",
+            descEn: "Watch the hourly Astronomical Clock show, sip mulled wine (Svařák), and stroll between Old Town & Wenceslas Square markets.",
+            mapQuery: "Old Town Square Prague",
+            foodQuery: "Old Town Square Prague Czech pork knuckle"
+          }
+        ]
+      },
+      {
+        day: "D12",
+        date: "12/31 (四 / Thu · 跨年夜)",
+        cityZh: "布拉格",
+        cityEn: "Prague",
+        weatherIcon: "fa-snowflake",
+        temp: "-3°C – 1°C",
+        weatherZh: "寒冷晴朗 · 跨年夜入夜零下（務必穿最保暖裝備）",
+        weatherEn: "Sub-zero NYE Night · Dress in warmest thermal layers",
+        bullets: [
+          {
+            zh: "布拉格城堡門票為「🟠 待訂」，建議 08:30–09:00 早上去避開人潮，安檢後可先逛免費外圍與聖維特大教堂。",
+            en: "Prague Castle tickets are 🟠 Pending—arrive early around 08:30–09:00 to beat tour groups."
+          },
+          {
+            zh: "跨年重要規定：布拉格歷史中心（老城廣場、查理大橋一帶）嚴禁施放私人煙花爆竹（違者重罰），跨年晚餐請務必提前預訂。",
+            en: "NYE Regulation: Private fireworks are strictly banned in Prague's historic center. Book NYE dinner in advance."
+          }
+        ],
+        events: [
+          {
+            id: "d12-1",
+            time: "08:45 – 12:00",
+            critical: true,
+            titleZh: "布拉格城堡區 Prague Castle & 聖維特大教堂（早鳥參觀）",
+            titleEn: "Prague Castle Complex & St. Vitus Cathedral (Morning Visit)",
+            descZh: "從 Anděl 搭電車 12/20 號或地鐵轉 22 號電車直上城堡區，俯瞰紅瓦屋頂全景與金色小巷。",
+            descEn: "Take Tram 22 up to Pražský hrad; admire St. Vitus stained glass, Golden Lane, and panoramic city views.",
+            mapQuery: "Prague Castle",
+            foodQuery: "Mala Strana Prague lunch Czech food"
+          },
+          {
+            id: "d12-2",
+            time: "12:30 – 16:30",
+            critical: false,
+            titleZh: "小城區午餐 → 查理大橋 Charles Bridge → 伏爾塔瓦河畔 & 跳舞的房子",
+            titleEn: "Malá Strana Lunch → Charles Bridge → Dancing House",
+            descZh: "漫步百塔之城最具代表性的查理大橋，沿伏爾塔瓦河畔南行欣賞建築奇觀跳舞的房子。",
+            descEn: "Walk across iconic Charles Bridge, then stroll south along the Vltava riverbank to the Dancing House.",
+            mapQuery: "Charles Bridge Prague",
+            foodQuery: "Dancing House Prague Ginger Fred restaurant"
+          },
+          {
+            id: "d12-3",
+            time: "18:00 – 00:30",
+            critical: false,
+            titleZh: "布拉格跨年晚餐 & 老城廣場聖誕市集倒數氛圍",
+            titleEn: "Prague New Year's Eve Dinner & Old Town Square Countdown",
+            descZh: "享受捷克跨年大餐，夜間注意隨身財物與跨年人潮動線，地鐵跨年夜通常會延長營運時間。",
+            descEn: "Enjoy a festive NYE dinner; stay mindful of belongings in crowds (Prague Metro usually extends hours on NYE).",
+            mapQuery: "Wenceslas Square Prague",
+            foodQuery: "Prague Old Town New Years Eve dinner"
+          }
+        ]
+      },
+      {
+        day: "D13",
+        date: "01/01 (五 / Fri · 元旦)",
+        cityZh: "布拉格（部分隊友返程）",
+        cityEn: "Prague (Split Departure Day)",
+        weatherIcon: "fa-cloud",
+        temp: "-2°C – 2°C",
+        weatherZh: "元旦冷冽 · 午後老城區逐步恢復熱鬧",
+        weatherEn: "Chilly New Year's Day · Old Town livens up by afternoon",
+        bullets: [
+          {
+            zh: "今日全體 6 人從布拉格 Airbnb 退房：",
+            en: "All 6 travelers check out of the Prague Airbnb today:"
+          },
+          {
+            zh: "【回程 A 組（1/1 飛北京）】13:00 PRG 起飛，請於 09:30 前出發前往布拉格機場 T1（若有退稅單請預留時間先辦退稅）。",
+            en: "【Return Group A (1 Jan via PEK)】Flight departs PRG at 13:00; leave for Airport T1 by 09:30 (allow extra time if claiming VAT refund)."
+          },
+          {
+            zh: "【留宿 3 人組】入住 Botanique Hotel Prague（1 晚，含早餐），下午悠閒漫步老城廣場聖誕市集（仍營業至 1/6）。",
+            en: "【Staying 3 Pax】Check into Botanique Hotel Prague (1 night, breakfast included) and enjoy a relaxed New Year's stroll."
+          }
+        ],
+        events: [
+          {
+            id: "d13-1",
+            time: "09:30 – 13:00",
+            critical: true,
+            titleZh: "Airbnb 退房 · 1/1 返程組赴 PRG 機場 (13:00起飛) / 3人轉往 Botanique 酒店",
+            titleEn: "Airbnb Check-out · Group A to PRG Airport (13:00) / 3 Pax to Botanique Hotel",
+            descZh: "1/1 搭機親友請搭乘 Airport Express (AE) 或 Bolt/Uber 前往 PRG T1；其餘 3 人搭地鐵 B 線至 Florenc 站入住 Botanique Hotel。",
+            descEn: "Group A heads to PRG T1 via Airport Express or Bolt; remaining 3 take Metro Line B to Florenc for Botanique Hotel.",
+            mapQuery: "Botanique Hotel Prague",
+            foodQuery: "Karlin Prague cafes brunch"
+          },
+          {
+            id: "d13-2",
+            time: "14:00 – 20:00",
+            critical: false,
+            titleZh: "元旦新年漫步：老城廣場聖誕市集 & 檢核明日退稅單據",
+            titleEn: "New Year's Day Stroll & Final Tax-Free Form Preparation",
+            descZh: "元旦多數百貨休息，但老城廣場市集與主要餐廳照常營業。晚上務必把所有義大利/奧地利/捷克退稅單填寫完整並整理退稅商品。",
+            descEn: "Old Town Market and restaurants remain open. Tonight, fill in all tax-free forms completely and pack refund items in carry-on.",
+            mapQuery: "Old Town Square Prague",
+            foodQuery: "Lokal Dlouhaaa Prague"
+          }
+        ]
+      },
+      {
+        day: "D14",
+        date: "01/02 (六 / Sat · 離境退稅日)",
+        cityZh: "布拉格 PRG 機場 → 返程",
+        cityEn: "Prague Airport Departure",
+        weatherIcon: "fa-plane-departure",
+        temp: "-2°C – 2°C",
+        weatherZh: "寒冷 · 預留充足時間辦理機場海關退稅",
+        weatherEn: "Cold · Allow generous time for Airport Customs VAT validation",
+        bullets: [
+          {
+            zh: "【離境前退稅單終極檢核】英文姓名、護照號碼、家庭住址、接收退款的信用卡號皆須填妥並親筆簽名；義大利稅單需有 OTELLO 申請碼。",
+            en: "【Pre-Airport Tax-Free Check】Ensure English name, passport #, home address, credit card #, and signature are filled on every paper form (with OTELLO code for Italy)."
+          },
+          {
+            zh: "【布拉格機場 T1 退稅順序】① 捷克本地稅單（EvDPH）先到海關自助機 Kiosk 掃描；② 義大利／奧地利紙本稅單必須排「海關人工櫃檯」蓋實體章；③ 退稅商品先不要托運，海關可能要求出示檢查。",
+            en: "【PRG T1 Tax Refund Order】① Scan Czech EvDPH forms at Customs Kiosk first; ② Queue at Manual Customs Counter for physical ink stamps on Italy/Austria paper forms; ③ Keep refund goods un-checked until stamped."
+          }
+        ],
+        events: [
+          {
+            id: "d14-1",
+            time: "08:00 – 09:20",
+            critical: false,
+            titleZh: "Botanique 早餐 → 退房 & 最後核對所有退稅單據",
+            titleEn: "Hotel Breakfast → Check-out & Final Tax-Free Form Audit",
+            descZh: "確認退稅商品放在最方便取出的隨身行李箱內，不要提前封死。",
+            descEn: "Keep tax-free items easily accessible in un-checked luggage for customs inspection.",
+            mapQuery: "Botanique Hotel Prague",
+            foodQuery: ""
+          },
+          {
+            id: "d14-2",
+            time: "09:25 集合 (10:15 抵機場)",
+            critical: true,
+            titleZh: "前往布拉格機場 PRG Terminal 1（搭乘 Airport Express 巴士）",
+            titleEn: "Transfer to Prague Airport PRG T1 (Airport Express Bus)",
+            descZh: "【緩衝提醒】09:25 集合出發前往 Praha hl.n. 火車站前搭乘 AE 巴士（車程約 35–40 分鐘），確保 10:15–10:30 抵達 T1 航廈。",
+            descEn: "【Buffer Time】Meet at 09:25 to catch the Airport Express (AE) bus from Praha hl.n. (35–40 mins), arriving PRG T1 by 10:15–10:30.",
+            mapQuery: "Václav Havel Airport Prague Terminal 1",
+            foodQuery: ""
+          },
+          {
+            id: "d14-3",
+            time: "10:30 – 12:15",
+            critical: true,
+            titleZh: "優先辦理海關退稅蓋章（先 Kiosk 後人工櫃檯）→ 托運值機與安檢",
+            titleEn: "Priority Customs VAT Stamping (Kiosk → Manual Desk) → Check-in & Security",
+            descZh: "預留 1.5–2 小時處理跨國退稅與出境手續，蓋章後將退稅單投入 Global Blue / Planet 專用郵筒，再辦理行李托運。",
+            descEn: "Allow 1.5–2 hours for non-Czech manual customs stamps, drop forms in refund mailboxes, then check bags.",
+            mapQuery: "Václav Havel Airport Prague Terminal 1",
+            foodQuery: ""
+          },
+          {
+            id: "d14-4",
+            time: "14:45 起飛",
+            critical: true,
+            titleZh: "返程航班起飛：PRG → DXB (14:45–23:40) 轉機返深圳",
+            titleEn: "Departure Flight: PRG → DXB (14:45–23:40) → SZX",
+            descZh: "帶著滿滿的歐洲冬日回憶平安返程！",
+            descEn: "Safe travels home with unforgettable winter memories!",
+            mapQuery: "Václav Havel Airport Prague Terminal 1",
+            foodQuery: ""
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================================
+       3. 深度導覽雜誌文章資料 (同一日各景點分開長篇介紹，中英雙語)
+    ============================================================================ */
+    const GUIDE_ARTICLES = [
+      // --- D1 ROME ---
+      {
+        city: "Rome",
+        dayTag: "D1 · 羅馬 ROME",
+        titleZh: "納沃納廣場：巴洛克噴泉劇場與百年聖誕市集",
+        titleEn: "Piazza Navona: Baroque Water Theatre & Historic Christmas Market",
+        subtitleZh: "從古羅馬競技場演變而來的橢圓形露天藝術廳",
+        subtitleEn: "An Elliptical Open-Air Gallery Born from an Ancient Roman Stadium",
+        bodyZh: [
+          "納沃納廣場之所以擁有獨特而修長的橢圓形輪廓，是因為它直接建在西元 86 年圖密善皇帝興建的古羅馬競技場（Stadium of Domitian）地基之上。中世紀時期，周邊居民沿著競技場看台的圓弧輪廓蓋起房屋，完整保留了兩千年前田徑場的幾何比例。",
+          "廣場中央最震撼的視覺焦點，是巴洛克大師貝尼尼（Gian Lorenzo Bernini）於 1651 年設計的《四河噴泉》（Fontana dei Quattro Fiumi）。四尊巨型大理石河神雕像分別象徵當時文藝復興世界認知的四大洲大河：多瑙河（歐洲）、尼羅河（非洲）、恆河（亞洲）與拉普拉塔河（美洲）。",
+          "每年 12 月至翌年 1 月 6 日主顯節期間，這裡會化身為羅馬最具傳統韻味的「La Befana 聖誕市集」，空氣中瀰漫著肉桂熱紅酒、烤栗子與義大利聖誕甜麵包 Panettone 的香氣。"
+        ],
+        bodyEn: [
+          "Piazza Navona owes its distinctive elongated oval shape to the ancient Stadium of Domitian, built in 86 AD for athletic competitions. Medieval houses were constructed directly atop the ruined spectator stands, preserving the exact footprint of the Roman arena.",
+          "At its center stands Bernini's masterpiece, the Fountain of the Four Rivers (1651), personifying the four great rivers known during the Renaissance: the Danube, Nile, Ganges, and Río de la Plata.",
+          "Every December through January 6, the piazza hosts Rome's beloved Befana Christmas Market, filling the Baroque square with roasted chestnuts, wooden carousels, and festive stalls."
+        ],
+        triviaZh: "【冷知識】藝術史界流傳一個著名八卦：面對聖阿涅塞教堂的拉普拉塔河神高舉右手、尼羅河神用布蒙住雙眼，坊間戲稱這是貝尼尼在嘲笑死對頭波羅米尼設計的教堂隨時會倒塌——但事實上，噴泉比教堂立面還早完工了兩年！",
+        triviaEn: "【Trivia】Roman legend claims Bernini sculpted the Río de la Plata statue raising its hand in fear that rival Borromini's church facade would collapse—yet Bernini's fountain was actually completed two years before Borromini began the facade!"
+      },
+      {
+        city: "Rome",
+        dayTag: "D1 · 羅馬 ROME",
+        titleZh: "萬神殿：兩千年不倒的無鋼筋混凝土穹頂奇蹟",
+        titleEn: "The Pantheon: Two Millennia of Unreinforced Concrete Perfection",
+        subtitleZh: "米開朗基羅讚歎為「天使而非人類設計」的建築聖殿",
+        subtitleEn: "A Temple Praised by Michelangelo as 'Angelic Rather Than Human Design'",
+        bodyZh: [
+          "現存的萬神殿由羅馬皇帝哈德良於西元 118 至 125 年間重建，門廊上方依然保留著最初建造者阿格里帕（Marcus Agrippa）的拉丁文銘文。這座建築最令人驚嘆之處，在於其直徑高達 43.3 公尺的半球形穹頂——至今仍是世界上最大的「無鋼筋混凝土」穹頂。",
+          "古羅馬工程師展現了超凡的材料智慧：他們在穹頂底部使用沉重的凝灰岩混凝土，越往上層則改用輕質火山浮石，並設計了五圈逐層縮小的內凹藻井（Coffers）以減輕重量。穹頂正中央開有一個直徑 8.9 公尺的圓孔（Oculus，意為「眼睛」），這是整座神殿唯一的光源。",
+          "隨著太陽在天空中移動，穿過圓孔的光柱就像一座巨大的日晷，在彩色大理石牆面上緩緩巡行，賦予神殿莊嚴而神聖的時間感。"
+        ],
+        bodyEn: [
+          "Rebuilt by Emperor Hadrian between 118 and 125 AD, the Pantheon boasts a hemisphere dome measuring 43.3 meters in diameter—still the world's largest unreinforced solid concrete dome.",
+          "Roman engineers graded the concrete aggregate from heavy travertine at the base to lightweight volcanic pumice near the top, carving recessed coffers to reduce structural load. The 8.9-meter central Oculus remains completely open to the sky as the building's sole source of natural light.",
+          "As the sun arcs across Rome, the shaft of light acts as a giant cosmic sundial sweeping across the polychrome marble interior."
+        ],
+        triviaZh: "【冷知識】下雨時雨水會從屋頂圓孔直接落入神殿中央嗎？會的！但大理石地板其實隱藏著肉眼幾乎察覺不到的微凸弧度，並有 22 個隱蔽排水孔將雨水迅速排走。文藝復興大師拉斐爾（Raphael）也長眠於此。",
+        triviaEn: "【Trivia】Rain does fall straight through the open Oculus! However, the marble floor is subtly convex with 22 discreet drainage holes that whisk water away instantly. Renaissance master Raphael is buried inside."
+      },
+      {
+        city: "Rome",
+        dayTag: "D1 · 羅馬 ROME",
+        titleZh: "特雷維噴泉與西班牙廣場：羅馬假期的浪漫二重奏",
+        titleEn: "Trevi Fountain & Spanish Steps: Rome's Baroque Stage",
+        subtitleZh: "古羅馬處女水道橋終點的巴洛克交響詩",
+        subtitleEn: "The Monumental Terminus of an Ancient Roman Aqueduct",
+        bodyZh: [
+          "特雷維噴泉（Trevi Fountain）意為「三岔路口噴泉」，它並非一座獨立雕像，而是直接依附在波利宮外牆上的巨型舞台布景，也是西元前 19 年興建的「處女水道橋」（Aqua Virgo）終點。中央駕馭海馬戰車的是海神歐開諾斯（Oceanus），兩側分別象徵「豐饒」與「健康」。",
+          "不遠處的西班牙廣場（Piazza di Spagna）以 135 級優雅的蝴蝶形巴洛克石階聞名，連接著山腳下的破船噴泉與山頂的聖三一教堂。1953 年電影《羅馬假期》中奧黛麗·赫本在台階上吃冰淇淋的經典畫面，使其成為全球旅人必訪的浪漫地標。"
+        ],
+        bodyEn: [
+          "Trevi Fountain marks the terminal point of the ancient Aqua Virgo aqueduct built in 19 BC. Designed by Nicola Salvi, its dramatic facade features Oceanus riding a shell chariot drawn by sea horses symbolizing calm and turbulent seas.",
+          "Nearby, the 135 travertine steps of the Spanish Steps link Piazza di Spagna and Bernini's Barcaccia Fountain with the Trinità dei Monti church above, immortalized in the 1953 film 'Roman Holiday'."
+        ],
+        triviaZh: "【冷知識】正確許願姿勢是「背對噴泉，用右手將硬幣越過左肩拋入池中」：拋一枚代表重返羅馬，兩枚代表遇見真愛，三枚代表步入禮堂。每天池底撈起的硬幣高達約 3,000 歐元，全數捐贈給慈善機構幫助貧困家庭。",
+        triviaEn: "【Trivia】Toss coins with your right hand over your left shoulder: 1 coin ensures a return to Rome, 2 brings romance, 3 leads to marriage. Roughly €3,000 is collected daily and donated to Caritas charities."
+      },
+
+      // --- D2 VATICAN ---
+      {
+        city: "Rome",
+        dayTag: "D2 · 梵蒂岡 VATICAN",
+        titleZh: "聖彼得大教堂：文藝復興與巴洛克的信仰巔峰",
+        titleEn: "St. Peter's Basilica: Masterpiece of Renaissance & Baroque",
+        subtitleZh: "橫跨一個多世紀、集結三位大師心血的世界最大教堂",
+        subtitleEn: "The World's Largest Church Built Over 120 Years by Renaissance Giants",
+        bodyZh: [
+          "聖彼得大教堂建於耶穌大弟子聖彼得殉道與安葬的墓址之上，從 1506 年動工至 1626 年祝聖，歷時 120 年，先後由布拉曼特、拉斐爾、米開朗基羅與貝尼尼接力完成。廣場兩側由貝尼尼設計的 284 根多立克柱廊宛如張開的雙臂，擁抱來自世界各地的朝聖者。",
+          "踏入教堂右側第一座禮拜堂，即可見到米開朗基羅年僅 24 歲時雕刻的《聖殤像》（Pietà）。聖母瑪利亞年輕而平靜的面容懷抱受難的耶穌，大理石衣褶細膩如真實絲綢，這也是米開朗基羅一生中唯一親手簽名的作品。",
+          "教堂正中央高達 29 公尺的青銅華蓋（Baldacchino）由貝尼尼鑄造，其下方正是聖彼得的地下墓穴。"
+        ],
+        bodyEn: [
+          "Standing over the burial site of Saint Peter, the current Basilica took 120 years (1506–1626) to complete under Bramante, Raphael, Michelangelo, and Bernini. Bernini's sweeping colonnade of 284 columns symbolizes the welcoming arms of the Church.",
+          "Inside the first chapel on the right rests Michelangelo's Pietà, sculpted when he was just 24. At the crossing rises Bernini's 29-meter bronze Baldacchino directly above St. Peter's tomb."
+        ],
+        triviaZh: "【冷知識】大理石地板中央鑲嵌著一條條銅線刻度，標示出世界上其他著名大教堂（如倫敦聖保羅、米蘭大教堂）的總長度，讓訪客直觀感受聖彼得大教堂長達 211 公尺的驚人尺度。",
+        triviaEn: "【Trivia】Brass markers inlaid along the central nave floor show the comparative lengths of the world's other major cathedrals, illustrating St. Peter's colossal 211-meter scale."
+      },
+      {
+        city: "Rome",
+        dayTag: "D2 · 梵蒂岡 VATICAN",
+        titleZh: "梵蒂岡博物館與西斯汀禮拜堂：《創世紀》的靈魂震撼",
+        titleEn: "Vatican Museums & Sistine Chapel: Michelangelo's Immortal Ceiling",
+        subtitleZh: "從《雅典學院》到仰望四年的天頂壁畫史詩",
+        subtitleEn: "From Raphael's 'School of Athens' to Four Years on Scaffolding",
+        bodyZh: [
+          "梵蒂岡博物館收藏了歷代教宗累積五百年的藝術瑰寶，從古希臘雕塑《拉奧孔群像》、掛毯長廊、地圖畫廊，到拉斐爾房間中的《雅典學院》——拉斐爾巧妙將柏拉圖與亞里斯多德置於畫面中央，並以達文西與米開朗基羅為原型繪入哲學家群像中。",
+          "行程的高潮是西斯汀禮拜堂（Sistine Chapel）。1508 年，教宗儒略二世命令原本自認是雕塑家的米開朗基羅繪製天頂壁畫。米開朗基羅獨自搭建特殊腳手架，在長達四年的時間裡仰頭作畫，完成面積逾 500 平方公尺、包含三百多個人物的《創世紀》，其中《創造亞當》上帝與亞當指尖即將觸碰的瞬間已成全人類藝術的永恆符號。"
+        ],
+        bodyEn: [
+          "The Vatican Museums house five centuries of papal art collections, including the ancient Laocoön sculpture, Gallery of Maps, and the Raphael Rooms featuring 'The School of Athens'—where Raphael portrayed Leonardo da Vinci as Plato.",
+          "The climax is the Sistine Chapel. Between 1508 and 1512, Michelangelo painted over 300 figures across the ceiling, culminating in 'The Creation of Adam', and returned 24 years later to paint 'The Last Judgment' behind the altar."
+        ],
+        triviaZh: "【冷知識】西斯汀禮拜堂也是樞機主教團舉行秘密會議（Conclave）選舉新任教宗的場所，每次投票後會焚燒選票，煙囪冒出黑煙代表未選出，冒出白煙則向世界宣告新教宗誕生。",
+        triviaEn: "【Trivia】The Sistine Chapel is where cardinals gather in secret Conclave to elect a new Pope—burning ballots produce black smoke for inconclusive votes and white smoke when a new Pope is chosen."
+      },
+
+      // --- D3 COLOSSEUM ---
+      {
+        city: "Rome",
+        dayTag: "D3 · 羅馬 ROME",
+        titleZh: "古羅馬鬥獸場：帝國榮光與建築工程的極致",
+        titleEn: "The Colosseum: Engineering Marvel of Imperial Rome",
+        subtitleZh: "可容納五萬名觀眾的古典時代超級體育場",
+        subtitleEn: "A 50,000-Seat Classical Super-Arena Built in Just Eight Years",
+        bodyZh: [
+          "古羅馬鬥獸場原名「弗拉維圓形劇場」（Flavian Amphitheatre），由韋斯巴薌皇帝於西元 72 年動工、其子提圖斯於西元 80 年揭幕，僅耗時八年便以石灰華石、凝灰岩與磚混凝土建成。",
+          "這座高 48 公尺的四層橢圓建築擁有 80 道編號拱門出入口，能在短短 15 分鐘內疏散超過五萬名觀眾——現代體育場的動線設計至今仍沿用其邏輯。地面下方的地下迷宮（Hypogeum）設有精密的滑輪升降機與動物籠舍，讓猛獸與角鬥士宛如魔術般從舞台地板突然升起。"
+        ],
+        bodyEn: [
+          "Originally named the Flavian Amphitheatre, the Colosseum was built between 72 and 80 AD in just eight years. Its 80 numbered arches allowed over 50,000 spectators to enter or evacuate within 15 minutes—a blueprint still used by modern stadiums.",
+          "Beneath the wooden arena floor lay the Hypogeum, a two-level subterranean network of pulleys and trapdoors that hoisted wild beasts and gladiators dramatically into the arena."
+        ],
+        triviaZh: "【冷知識】鬥獸場外牆上密密麻麻的小孔洞，是因為中世紀時羅馬嚴重缺乏金屬，人們鑿開石塊把當初固定石灰華巨石的鐵製榫釘（重達約 300 噸）全部挖走熔鑄武器與建築工具了！",
+        triviaEn: "【Trivia】The pockmarks dotting the Colosseum's stone walls were created in the Middle Ages when scavengers chiseled out roughly 300 tons of iron clamps that originally held the travertine blocks together."
+      },
+
+      // --- D4 FLORENCE ---
+      {
+        city: "Florence",
+        dayTag: "D4 · 佛羅倫斯 FLORENCE",
+        titleZh: "學院美術館《大衛像》：大理石中釋放出的完美人體",
+        titleEn: "Galleria dell'Accademia: Michelangelo's David",
+        subtitleZh: "將廢棄石材化為文藝復興人文精神象徵的青春傑作",
+        subtitleEn: "Turning an Abandoned Marble Block into the Icon of the Renaissance",
+        bodyZh: [
+          "走進佛羅倫斯學院美術館的盡頭長廊，高 5.17 公尺的《大衛像》沐浴在天窗自然光下，散發出無與倫比的張力。1501 年，年僅 26 歲的米開朗基羅接手了一塊被兩位前輩雕塑家雕刻失敗、閒置了四十年的巨型卡拉拉大理石。",
+          "不同於傳統雕塑描繪大衛戰勝巨人歌利亞後的勝利姿態，米開朗基羅捕捉了「決戰前一秒」的極致專注：大衛左肩扛著投石索，眉頭微蹙凝視敵方，右手青筋暴起緊握石塊，蓄勢待發的張力凝結在冰冷大理石之中。"
+        ],
+        bodyEn: [
+          "Standing 5.17 meters tall beneath a skylight, Michelangelo's David (1501–1504) was carved by the 26-year-old master from a towering block of Carrara marble abandoned as flawed for 40 years.",
+          "Rather than showing David after slaying Goliath, Michelangelo captured the tense psychological moment just before battle—muscles coiled, brow furrowed, and veins bulging along his right hand."
+        ],
+        triviaZh: "【冷知識】仔細觀察大衛的頭部與右手，會發現比例比正常人體略大——這是因為原定將雕像安放在聖母百花大教堂高高的屋頂扶壁上，米開朗基羅刻意運用「仰視透視修正」，讓地面觀眾抬頭看時比例依然和諧。",
+        triviaEn: "【Trivia】David's head and right hand are intentionally oversized: the statue was originally meant for the high roofline of Florence Cathedral, so Michelangelo adjusted proportions for viewers looking up from street level."
+      },
+      {
+        city: "Florence",
+        dayTag: "D4 · 佛羅倫斯 FLORENCE",
+        titleZh: "聖母百花大教堂：托斯卡納天際線的紅磚王冠",
+        titleEn: "Florence Cathedral (Duomo): Brunelleschi's Impossible Dome",
+        subtitleZh: "不用木頭鷹架便建成的雙層魚骨砌法八角大穹頂",
+        subtitleEn: "An Octagonal Brick Dome Built Without Wooden Centering",
+        bodyZh: [
+          "聖母百花大教堂外牆由白、綠、粉三色托斯卡納大理石拼貼而成，宛如一幅精美的幾何織錦。然而教堂建造時曾面臨一個百年難題：中央跨度高達 45 公尺的八角形屋頂沒有任何森林能提供足夠長的木梁搭建支撐鷹架。",
+          "金匠出身的天才建築師布魯內萊斯基（Filippo Brunelleschi）提出了大膽方案：建造「內外雙層空心穹頂」，並發明「魚骨式砌磚法」（Herringbone pattern）讓磚塊彼此互鎖承受推力，無需外部木架便於 1436 年奇蹟般封頂。"
+        ],
+        bodyEn: [
+          "Clad in white, green, and pink Tuscan marble, Florence Cathedral faced a century-long engineering crisis: no timber scaffolding could span its 45-meter octagonal crossing.",
+          "Goldsmith-turned-architect Filippo Brunelleschi solved it by designing a double-shelled dome using self-supporting herringbone brickwork, completing the iconic red-tiled cupola in 1436 without external scaffolding."
+        ],
+        triviaZh: "【冷知識】教堂對面的聖若望洗禮堂東門，被米開朗基羅讚譽為「天堂之門」（Gates of Paradise），十幅鍍金青銅浮雕運用了單點透視法，將舊約聖經故事呈現出如油畫般的深遠空間感。",
+        triviaEn: "【Trivia】Opposite the Duomo, the Baptistery's gilded bronze east doors were dubbed the 'Gates of Paradise' by Michelangelo for their pioneering use of linear perspective in relief sculpture."
+      },
+      {
+        city: "Florence",
+        dayTag: "D4 · 佛羅倫斯 FLORENCE",
+        titleZh: "烏菲茲美術館與米開朗基羅廣場：美第奇家族的藝術遺產",
+        titleEn: "Uffizi Gallery & Piazzale Michelangelo: Legacy of the Medici",
+        subtitleZh: "從辦公廳廊到俯瞰阿諾河的金色全景台",
+        subtitleEn: "From Renaissance Offices to a Panoramic Terrace Over the Arno",
+        bodyZh: [
+          "「Uffizi」在義大利文中意為「辦公室」，最初是瓦薩里為統治佛羅倫斯的美第奇家族（Medici）興建的行政辦公大樓。美第奇家族末代繼承人安娜·瑪麗亞將全部家族藝術珍藏無償捐贈給佛羅倫斯，條件是「永遠不得離開這座城市」。",
+          "館內鎮館之寶包括波提切利的《維納斯的誕生》與《春》、達文西的《天使報喜》以及拉斐爾的《金翅雀聖母》，完整見證西方繪畫從中世紀平面走向立體寫實的黃金年代。"
+        ],
+        bodyEn: [
+          "'Uffizi' means 'offices'—originally built by Giorgio Vasari for the Medici family's magistrates. The last Medici heiress donated the entire family art collection to Florence on condition it never leave the city.",
+          "Highlights include Botticelli's 'Birth of Venus' and 'Primavera', Leonardo da Vinci's 'Annunciation', and works by Raphael and Caravaggio."
+        ],
+        triviaZh: "【冷知識】橫跨阿諾河的「老橋」（Ponte Vecchio）上方有一條秘密高架走廊「瓦薩里走廊」（Vasari Corridor），當年美第奇大公每天走這條空中秘道往返碧提宮與烏菲茲辦公室，完全不必走上擁擠街道。",
+        triviaEn: "【Trivia】Above the shops of Ponte Vecchio runs the enclosed Vasari Corridor—a private elevated passageway built so the Medici Grand Duke could walk safely between Palazzo Pitti and the Uffizi."
+      },
+
+      // --- D5-D6 MILAN ---
+      {
+        city: "Milan",
+        dayTag: "D5 · 米蘭 MILAN",
+        titleZh: "感恩聖母堂《最後的晚餐》：達文西的戲劇性心理瞬間",
+        titleEn: "The Last Supper: Leonardo's Psychological Masterpiece",
+        subtitleZh: "捕捉「你們之中有一個人要出賣我」話音剛落的震撼",
+        subtitleEn: "Freezing the Exact Second After Jesus Announces His Betrayal",
+        bodyZh: [
+          "繪於米蘭感恩聖母堂修道院食堂北牆上的《最後的晚餐》，是李奧納多·達文西於 1495 至 1498 年間創作的巔峰之作。不同於傳統畫家將叛徒猶大單獨畫在桌子對面，達文西讓耶穌與十二門徒同坐長桌一側，以三人一組形成四組充滿動感的波浪構圖。",
+          "畫面定格在耶穌說出「你們之中有一個人要出賣我」的剎那：門徒們或震驚、或憤怒、或舉手自清，唯獨猶大手握錢袋身體後仰陷入陰影。達文西甚至把食堂真實牆面的透視線延伸進畫中，讓修道士用餐時彷彿與耶穌同處一室。"
+        ],
+        bodyEn: [
+          "Painted between 1495 and 1498 on the refectory wall of Santa Maria delle Grazie, Leonardo da Vinci's 'The Last Supper' arranges Jesus and all twelve apostles along one side of the table in four dynamic groups of three.",
+          "Leonardo captured the dramatic ripple of shock moments after Christ says one of them will betray him, using linear perspective aligned with the dining hall's real architecture."
+        ],
+        triviaZh: "【冷知識】因為達文西作畫習慣慢工出細活，無法適應傳統濕壁畫必須趁灰泥未乾前快速上色的限制，他大膽實驗用蛋彩與油彩直接畫在乾牆上，導致壁畫完工後不到二十年便開始剝落，歷經二戰轟炸奇蹟倖存與現代二十年精密修復才得以重現。",
+        triviaEn: "【Trivia】Disliking the rush of traditional wet fresco, Leonardo experimented with tempera on dry plaster—causing flaking within 20 years. Remarkably, the wall survived a direct WWII bomb hit in 1943 cushioned by sandbags."
+      },
+      {
+        city: "Milan",
+        dayTag: "D5–D6 · 米蘭 MILAN",
+        titleZh: "米蘭大教堂與埃馬努埃萊二世拱廊：大理石森林與時尚客廳",
+        titleEn: "Duomo di Milano & Galleria Vittorio Emanuele II",
+        subtitleZh: "耗時五個世紀雕琢的 135 座哥德式尖塔",
+        subtitleEn: "A Forest of 135 Gothic Spires Carved Over Five Centuries",
+        bodyZh: [
+          "米蘭大教堂（Duomo di Milano）自 1386 年開工，直到拿破崙加冕前夕才加快完成立面，整座教堂外部覆蓋著溫潤的粉白色坎多利亞大理石，屋頂聳立著 135 座細長尖塔與超過 3,400 尊聖人雕像，最高處矗立著守護米蘭的鍍金聖母像「Madonnina」。",
+          "緊鄰教堂北側的埃馬努埃萊二世拱廊建於 1865 至 1877 年，擁有壯麗的十字形玻璃穹頂與馬賽克地板，被譽為「米蘭的客廳」，匯聚全球頂級精品與百年咖啡館。"
+        ],
+        bodyEn: [
+          "Begun in 1386 and taking nearly six centuries to complete, Milan's Duomo is an intricate forest of 135 marble spires and over 3,400 statues, crowned by the gilded 'Madonnina' statue.",
+          "Right next door, the glass-vaulted Galleria Vittorio Emanuele II (1865–1877) serves as Milan's grand 'living room' with mosaic floors and historic cafés."
+        ],
+        triviaZh: "【冷知識】在埃馬努埃萊二世拱廊中央八角形地板上，鑲嵌著象徵都靈的公牛馬賽克圖案。當地傳統認為用右腳跟踩在公牛重要部位原地轉一圈（或三圈）能帶來一整年的好運，因此該處地板已被遊客踩出一個深深的凹洞！",
+        triviaEn: "【Trivia】On the Galleria's central mosaic floor, spinning on your right heel over the bull of Turin's Mosaic is a beloved Milanese ritual for good luck—leaving a noticeable hollow worn into the stone."
+      },
+
+      // --- D8 VENICE ---
+      {
+        city: "Venice",
+        dayTag: "D8 · 威尼斯 VENICE",
+        titleZh: "聖馬可廣場、里亞托橋與嘆息橋：漂浮在潟湖上的海上共和國",
+        titleEn: "St. Mark's Square, Rialto Bridge & Bridge of Sighs",
+        subtitleZh: "連接東西方貿易的拜占庭金色水都",
+        subtitleEn: "A Byzantine-Inspired Maritime Republic Built on Wooden Piles",
+        bodyZh: [
+          "威尼斯是由 118 座小島與 400 多座橋樑串聯而成的水上奇蹟，整座城市的地基建立在數百萬根深打入潟湖泥底的阿爾卑斯落葉松木樁之上——在無氧水底環境中，這些木樁反而逐漸礦化變得如石頭般堅硬。",
+          "聖馬可大教堂融合了拜占庭金色馬賽克圓頂與哥德式尖頂，見證了威尼斯共和國稱霸地中海貿易的輝煌時代；而橫跨大運河最古老的白色大理石拱橋「里亞托橋」（Rialto Bridge）則是文藝復興時期的商業心臟。"
+        ],
+        bodyEn: [
+          "Built across 118 islands linked by over 400 bridges, Venice rests on millions of alpine larch wood piles driven into the lagoon clay, which petrified into rock-hard foundations underwater.",
+          "St. Mark's Basilica showcases dazzling Byzantine gold mosaics reflecting Venice's maritime wealth, while the white stone Rialto Bridge (1591) was the historic commercial heart of the Grand Canal."
+        ],
+        triviaZh: "【冷知識】連接總督宮與舊監獄的巴洛克白色石橋「嘆息橋」（Bridge of Sighs），名字源於英國詩人拜倫的浪漫想像：囚犯走過封閉石橋望見窗外美麗的潟湖最後一眼時，不禁發出無奈嘆息。",
+        triviaEn: "【Trivia】The enclosed limestone Bridge of Sighs links the Doge's Palace interrogation rooms to the prison; Lord Byron coined its name, imagining convicts sighing at their final glimpse of Venice through the stone lattice."
+      },
+
+      // --- D9-D10 VIENNA ---
+      {
+        city: "Vienna",
+        dayTag: "D9 · 維也納 VIENNA",
+        titleZh: "美泉宮與聖斯蒂芬大教堂：哈布斯堡帝國的金色歲月",
+        titleEn: "Schönbrunn Palace & St. Stephen's Cathedral",
+        subtitleZh: "從洛可可夏宮到高聳 136 公尺的維也納心臟尖塔",
+        subtitleEn: "From Baroque Imperial Summer Residence to Vienna's Gothic Spire",
+        bodyZh: [
+          "美泉宮（Schönbrunn Palace）曾是奧地利女皇瑪麗亞·特蕾莎與茜茜公主（Elisabeth）鍾愛的皇家夏宮，擁有 1,441 個房間與對稱整齊的法式幾何花園。6 歲的神童莫札特曾在此為女皇獻上鋼琴演奏，並天真地向年幼的瑪麗·安托瓦內特求婚。",
+          "市中心的聖斯蒂芬大教堂（Stephansdom）則以彩色琉璃瓦拼貼的雙頭鷹屋頂與高達 136 公尺的南塔聞名，是維也納地理與精神的核心座標。"
+        ],
+        bodyEn: [
+          "Schönbrunn Palace served as the summer residence of Empress Maria Theresa and Empress Sisi, featuring 1,441 rooms and formal gardens where a six-year-old Mozart once performed for the imperial court.",
+          "In the city center, St. Stephen's Cathedral (Stephansdom) rises 136 meters high, crowned by a vibrant glazed-tile roof depicting the Habsburg double-headed eagle."
+        ],
+        triviaZh: "【冷知識】「Schönbrunn」德文意為「美麗的泉水」，源於馬蒂亞斯皇帝打獵時在此發現一道清澈甘泉；而聖斯蒂芬大教堂北側則有全奧地利最大的「普默林大鐘」（Pummerin），重達 20 噸，僅在新年與重大節慶敲響。",
+        triviaEn: "【Trivia】'Schönbrunn' translates to 'Beautiful Spring', named after an artesian well discovered by Emperor Matthias. St. Stephen's houses the 20-ton Pummerin bell, rung only on New Year's Eve and major holidays."
+      },
+      {
+        city: "Vienna",
+        dayTag: "D10 · 維也納 VIENNA",
+        titleZh: "霍夫堡皇宮、博物館區與納旭市場：帝都的古典與日常煙火",
+        titleEn: "Hofburg Palace, MuseumsQuartier & Naschmarkt",
+        subtitleZh: "從皇家馬廄蛻變的當代藝術特區與百年美食市集",
+        subtitleEn: "From Imperial Stables to Contemporary Art Hub & Culinary Market",
+        bodyZh: [
+          "霍夫堡皇宮（Hofburg）自 13 世紀起便是哈布斯堡王朝的冬季皇宮，擴建橫跨七百年，融合哥德、文藝復興、巴洛克與新古典風格，如今亦是奧地利總統府所在地。",
+          "僅一街之隔的博物館區（MuseumsQuartier, MQ）前身是 18 世紀皇家馬廄，巧妙保留巴洛克外牆並在內部植入現代美術館，成為歐洲最具活力的文化生活聚落；往南步行即可抵達擁有 120 多個攤位的納旭市場（Naschmarkt），品嚐維也納地道小吃與香料。"
+        ],
+        bodyEn: [
+          "The Hofburg served as the Habsburgs' winter palace for over 600 years, evolving across seven centuries of architectural styles and today housing Austria's Federal President.",
+          "Across the ring road, the MuseumsQuartier transformed former 18th-century imperial stables into a vibrant contemporary art complex, while nearby Naschmarkt offers over 120 culinary stalls."
+        ],
+        triviaZh: "【冷知識】維也納咖啡館文化被聯合國教科文組織列為非物質文化遺產——點一杯維也納傳統咖啡（如 Melange），侍者一定會用銀托盤附上一杯免費清水，代表「您可以安心坐在這裡看報紙聊天一整天，不會被催促離開」。",
+        triviaEn: "【Trivia】Viennese coffeehouse culture is UNESCO-listed: ordering a Wiener Melange always includes a complimentary glass of tap water on a silver tray, signaling you are welcome to linger for hours without pressure."
+      },
+
+      // --- D11-D13 PRAGUE ---
+      {
+        city: "Prague",
+        dayTag: "D11 · 布拉格 PRAGUE",
+        titleZh: "老城廣場與天文鐘：中世紀波希米亞的精密宇宙模型",
+        titleEn: "Old Town Square & Prague Astronomical Clock (Orloj)",
+        subtitleZh: "運作超過六百年的全球最古老天文鐘",
+        subtitleEn: "The World's Oldest Operating Astronomical Clock Since 1410",
+        bodyZh: [
+          "布拉格老城廣場被各個時代的建築環繞：哥德式雙尖塔的「泰恩教堂」（外形宛如迪士尼睡美人城堡靈感來源）、巴洛克風格的聖尼古拉教堂，以及色彩柔和的文藝復興山牆民居。",
+          "舊市政廳南牆上的布拉格天文鐘（Orloj）始建於 1410 年，不僅能顯示二十四小時制時間，還能精準指示太陽與月亮在黃道十二宮的位置。每逢整點（09:00–23:00），鐘面兩側象徵虛榮、貪婪、死亡與慾望的木偶會隨之擺動，上方小窗則依次出現耶穌十二門徒。"
+        ],
+        bodyEn: [
+          "Prague's Old Town Square is framed by centuries of architecture, from the twin Gothic spires of the Church of Our Lady before Týn to Baroque palaces.",
+          "Installed in 1410, the Prague Astronomical Clock (Orloj) tracks solar, lunar, and zodiacal cycles. Every hour on the hour, mechanical figures representing Vanity, Greed, Death, and Lust animate while the Twelve Apostles parade above."
+        ],
+        triviaZh: "【冷知識】傳說當年市議會為了防止鐘錶匠哈努什（Master Hanuš）為其他城市複製同樣精妙的天文鐘，竟殘忍地派人刺瞎了他的雙眼；大師臨終前將手伸進天文鐘齒輪中使其停擺了近百年。",
+        triviaEn: "【Trivia】Legend says Prague councillors blinded clockmaker Master Hanuš so he could never build a rival clock elsewhere; in revenge, he crippled the mechanism, leaving it broken for nearly a century."
+      },
+      {
+        city: "Prague",
+        dayTag: "D12 · 布拉格 PRAGUE",
+        titleZh: "布拉格城堡、查理大橋與跳舞的房子：跨越千年的建築對話",
+        titleEn: "Prague Castle, Charles Bridge & Dancing House",
+        subtitleZh: "從世界最大古堡群到解構主義現代曲線",
+        subtitleEn: "From the World's Largest Ancient Castle to Deconstructivist Curves",
+        bodyZh: [
+          "布拉格城堡佔地近七萬平方公尺，是金氏世界紀錄認證「全球最大的古堡建築群」，核心的聖維特大教堂（St. Vitus Cathedral）歷經近六百年方才完工，內部擁有捷克新藝術運動大師慕夏（Alphonse Mucha）親手設計的彩色玻璃窗。",
+          "山腳下的查理大橋建於 1357 年，橋欄兩側矗立著 30 尊巴洛克聖人雕像，清晨薄霧與黃昏燈火時分最為迷人；沿河向南則能看見法蘭克·蓋瑞設計的「跳舞的房子」（Dancing House），一剛一柔的玻璃與混凝土雙塔宛如一對相擁起舞的舞者。"
+        ],
+        bodyEn: [
+          "Spanning nearly 70,000 square meters, Prague Castle is the world's largest coherent castle complex, centered on St. Vitus Cathedral—home to a stunning stained-glass window by Art Nouveau master Alphonse Mucha.",
+          "Below stands the 14th-century Charles Bridge lined with 30 Baroque statues, contrasting brilliantly with Frank Gehry's fluid, deconstructivist Dancing House (1996) further south along the Vltava."
+        ],
+        triviaZh: "【冷知識】查理四世皇帝極度迷信占星術，刻意挑選「1357 年 7 月 9 日清晨 5 點 31 分」為查理大橋奠基——將數字排開正好是一組完美的奇數回文數列：1-3-5-7-9-7-5-3-1！橋上觸摸聖約翰·內波穆克雕像底座的銅牌據說能帶來好運。",
+        triviaEn: "【Trivia】Astrology-loving Emperor Charles IV laid Charles Bridge's foundation stone at 5:31 AM on July 9, 1357—forming a symmetrical odd-number palindrome: 1-3-5-7-9-7-5-3-1!"
+      }
+    ];
+
+    /* ============================================================================
+       4. 交通拍卡攻略、緊急電話與禁忌資料 (中英雙語超詳細版)
+    ============================================================================ */
+    const TRANSIT_GUIDES = [
+      {
+        countryZh: "🇮🇹 義大利：羅馬、佛羅倫斯、米蘭、威尼斯",
+        countryEn: "🇮🇹 Italy: Rome, Florence, Milan & Venice",
+        items: [
+          {
+            titleZh: "羅馬 ATAC 地鐵 & 巴士（Tap & Go 拍卡攻略）",
+            titleEn: "Rome ATAC Metro & Buses (Tap & Go)",
+            descZh: "羅馬地鐵 A/B 線閘機與公車上皆設有黃色/紅色感應器，支援 Apple Pay / Google Pay / Visa / Mastercard 直接拍卡（單程 €1.50，100分鐘內可免費轉乘巴士與一次地鐵）。【注意】進地鐵閘機要拍卡，出站無需再拍；若 24 小時內多次搭乘，系統會自動封頂結算為 €7.00 日票價（僅限同一張卡）。",
+            en: "Tap Apple Pay or contactless Visa/Mastercard at yellow/red readers on Metro gates and buses (€1.50 for 100 mins). Tap in at Metro gates (no tap-out needed). Daily cap automatically applies at €7.00 per card."
+          },
+          {
+            titleZh: "米蘭 ATM 地鐵 M1/M2 & 電車（務必進站出站都拍卡！）",
+            titleEn: "Milan ATM Metro M1/M2 & Trams (Tap In AND Out!)",
+            descZh: "米蘭地鐵（M1紅線、M2綠線）支援 Apple Pay / 信用卡直接拍卡感應入閘（單程 €2.20，90分鐘有效）。【極重要差異】米蘭地鐵出站閘機「必須再次使用同一張卡／手機拍卡出站」，否則系統會按最遠跨區車資扣款！搭乘地面電車或公車則是上車拍一次即可。",
+            en: "Milan Metro supports Apple Pay/contactless cards (€2.20 for 90 mins). 【CRITICAL】You MUST tap the SAME card/device when exiting Milan Metro gates, or you will be charged the maximum fare! Trams/buses require tap-in only."
+          },
+          {
+            titleZh: "義大利高鐵 Trenitalia (Frecciarossa) 搭乘與行李",
+            titleEn: "Italy High-Speed Train (Frecciarossa)",
+            descZh: "我們的 D3、D5、D8 高鐵皆已預訂對號座，無需再於月台打票機打票，直接依大螢幕顯示的 Track (Binario) 號碼對照車廂 (Carrozza) 與座位 (Posto) 上車即可。大型行李可放車廂頭尾行李架或座位上方架子，建議用鋼絲密碼鎖將行李箱與架子鎖在一起防盜。",
+            en: "Our D3, D5 & D8 high-speed trains have reserved seats—no paper validation needed. Check platform (Binario) on boards and match Carriage (Carrozza) & Seat (Posto). Secure large bags on racks with a cable lock."
+          },
+          {
+            titleZh: "威尼斯水上巴士 ACTV（Vaporetto）",
+            titleEn: "Venice ACTV Water Bus (Vaporetto)",
+            descZh: "威尼斯水上巴士單程票價較高（€9.50 / 75分鐘），若只步行往返里亞托橋與聖馬可廣場可省下船票；若需搭船，務必在碼頭白色感應柱上拍卡或掃描車票 QR Code（綠燈亮起才算驗票成功）再登船，船上查票極嚴。",
+            en: "Vaporetto single tickets cost €9.50 (75 mins). Walking is easy, but if boarding, always validate your ticket/card at the white dock reader (wait for green light) before stepping onto the boat."
+          }
+        ]
+      },
+      {
+        countryZh: "🇦🇹 奧地利：維也納 & ÖBB Nightjet 夜火車",
+        countryEn: "🇦🇹 Austria: Vienna & ÖBB Nightjet",
+        items: [
+          {
+            titleZh: "維也納 Wiener Linien 地鐵 (U-Bahn)、電車與巴士",
+            titleEn: "Vienna Metro (U-Bahn), Trams & Buses",
+            descZh: "維也納地鐵站「沒有實體閘機」！若在自動售票機購買紙本單程票（€2.40）或 24/48 小時通票，進站前**必須在藍色打卡機（Entwerter）插入打孔印上時間**才生效（或直接用 WienMobil App 手機購票自動生效）。未打孔的紙本票視同逃票，現場罰款 €105 起！",
+            en: "Vienna Metro stations have NO turnstiles! Paper tickets purchased at machines MUST be stamped in the blue validator boxes before entering platforms (or buy pre-validated tickets via WienMobil App). Unstamped tickets incur a €105+ fine."
+          },
+          {
+            titleZh: "D8 ÖBB Nightjet 夜火車登車注意事項",
+            titleEn: "D8 ÖBB Nightjet Overnight Train Tips",
+            descZh: "21:05 從 Venezia S. Lucia 發車。上車後列車長會前來核對車票與所有人的護照並暫時保管（方便夜間跨境邊檢，翌晨抵達維也納前歸還），請將貴重財物與護照影本貼身保管，車廂門從內部反鎖。",
+            en: "Departs Venice at 21:05. The attendant will check tickets and collect passports for overnight border checks (returned before Vienna arrival). Lock compartment doors from the inside."
+          }
+        ]
+      },
+      {
+        countryZh: "🇨🇿 捷克：布拉格 PID 交通 & RegioJet & 機場巴士",
+        countryEn: "🇨🇿 Czechia: Prague PID Transit, RegioJet & Airport Express",
+        items: [
+          {
+            titleZh: "【最高警示】布拉格地鐵／電車拍卡與「大件行李半價票」",
+            titleEn: "【HIGH ALERT】Prague Metro/Tram Contactless & Luggage Tickets",
+            descZh: "1. 電車車廂內與地鐵站入口均設有橘色感應刷卡機，可直接用 Apple Pay / 信用卡購買 30 分鐘（30 CZK）或 90 分鐘（40 CZK）電子票（刷卡後機器會印出紙本收據）。\n2. **極重要規定**：攜帶超過 25×45×70 cm 的大件行李箱搭乘地鐵或電車，**必須額外加買一張 20 CZK 的半價行李票**（在售票機選 Half-fare / Luggage 20 CZK 並於黃色打卡機打孔）！布拉格便衣查票員專在觀光客大站（如 Florenc、Anděl、Můstek）抓未買行李票者。",
+            en: "1. Tap Apple Pay/card at orange terminals inside trams or Metro entrances for 30-min (30 CZK) or 90-min (40 CZK) tickets.\n2. **CRITICAL RULE**: Suitcases larger than 25×45×70 cm require a separate **20 CZK half-fare luggage ticket** (validated in yellow machines). Plainclothes inspectors strictly fine tourists without luggage tickets!"
+          },
+          {
+            titleZh: "D14 布拉格機場巴士 Airport Express (AE)",
+            titleEn: "D14 Prague Airport Express (AE) Bus",
+            descZh: "從布拉格中央火車站（Praha hl.n.，Wilsonova 大街出口前）搭乘 AE 巴士直達布拉格機場 Terminal 1（車程約 35–40 分鐘，每 15–30 分鐘一班）。票價 100 CZK，上車直接向司機刷 Apple Pay / 信用卡購票即可（含行李）。",
+            en: "Board the AE bus outside Praha hl.n. (Wilsonova St.) direct to PRG Terminal 1 (35–40 mins). Fare is 100 CZK (luggage included), payable directly to the driver via Apple Pay or contactless card."
+          }
+        ]
+      }
+    ];
+
+    const EMERGENCY_CONTACTS = [
+      {
+        regionZh: "🇪🇺 歐盟全境通用緊急求救（警消醫）",
+        regionEn: "🇪🇺 Universal EU Emergency (Police/Fire/Ambulance)",
+        number: "112",
+        noteZh: "全天候免費撥打，支援英語溝通",
+        noteEn: "24/7 toll-free across Italy, Austria & Czechia (English supported)"
+      },
+      {
+        regionZh: "🇮🇹 義大利當地緊急電話 & 駐義領保",
+        regionEn: "🇮🇹 Italy Emergency & Consular Hotline",
+        number: "113 (警察) / 118 (救護) / +39-06-96524200 (駐義使館領保)",
+        telLink: "112",
+        noteZh: "駐米蘭總領館領保：+39-02-5694106 · 駐佛羅倫斯總領館：+39-055-573889",
+        noteEn: "Milan Consulate: +39-02-5694106 · Florence Consulate: +39-055-573889"
+      },
+      {
+        regionZh: "🇦🇹 奧地利當地緊急電話 & 駐奧領保",
+        regionEn: "🇦🇹 Austria Emergency & Consular Hotline",
+        number: "133 (警察) / 144 (救護) / +43-681-20192638 (駐奧使館領保)",
+        telLink: "+4368120192638",
+        noteZh: "報警或掛失護照請索取警察局報案單（Polizeibericht）",
+        noteEn: "Request an official police report (Polizeibericht) for lost passports/items"
+      },
+      {
+        regionZh: "🇨🇿 捷克當地緊急電話 & 駐捷領保",
+        regionEn: "🇨🇿 Czechia Emergency & Consular Hotline",
+        number: "158 (警察) / 155 (救護) / +420-728939951 (駐捷使館領保)",
+        telLink: "+420728939951",
+        noteZh: "布拉格市中心觀光警局：Jungmannovo náměstí 9",
+        noteEn: "Prague Tourist Police Station: Jungmannovo náměstí 9"
+      }
+    ];
+
+    const TRAVEL_TABOOS = [
+      {
+        titleZh: "防盜與車站安全（極重要）",
+        titleEn: "Pickpocket Prevention & Train Stations",
+        descZh: "羅馬 Termini、米蘭 Centrale、地鐵車廂上下車瞬間是扒手高發區。背包務必背在胸前，手機掛防盜掛繩；在餐廳用餐切勿將手機或名牌袋放在桌面或椅背。",
+        en: "Stay extra alert at Roma Termini, Milano Centrale, and crowded Metro doors. Wear bags in front, use phone lanyards, and never leave phones on café tables."
+      },
+      {
+        titleZh: "出入境與歐盟肉類乳製品禁令",
+        titleEn: "Customs & EU Meat/Dairy Restrictions",
+        descZh: "自台灣／香港／中國內地入境歐盟，嚴禁攜帶任何肉類製品（含肉鬆、火腿腸、牛肉乾、含肉泡麵）與乳製品；回程入境中國內地及香港亦嚴禁攜帶新鮮蔬果、生肉及火腿。",
+        en: "Bringing any meat or dairy products into the EU is strictly forbidden. Similarly, do not pack cured meats or fresh produce on your return flight to China/Hong Kong."
+      },
+      {
+        titleZh: "教堂禮儀與博物館安檢",
+        titleEn: "Church Etiquette & Museum Security",
+        descZh: "進入聖彼得大教堂、聖母百花大教堂、米蘭大教堂與聖維特大教堂需脫帽、保持安靜，禁止使用閃光燈與自拍棒；梵蒂岡博物館與烏菲茲禁止攜帶大型後背包（需免費寄物）。",
+        en: "Remove hats, keep voices low, and avoid flash/selfie sticks inside cathedrals. Large backpacks must be checked at museum cloakrooms."
+      },
+      {
+        titleZh: "歐洲餐廳小費與飲水習慣",
+        titleEn: "Dining Etiquette, Coperto & Tap Water",
+        descZh: "義大利餐廳帳單通常已含「Coperto（餐桌費，約 €2–4/人）」，無需額外強迫給高額小費；奧地利與捷克餐廳若服務滿意可湊整數或給約 5%–10% 小費。三國自來水皆達飲用標準，但餐廳點水通常需付費（礦泉水/氣泡水）。",
+        en: "Italian bills include a 'Coperto' cover charge (€2–4/person). In Austria & Czechia, rounding up 5–10% is appreciated. Tap water is safe to drink, though bottled water is charged at restaurants."
+      }
+    ];
+
+    /* ============================================================================
+       5. 應用程式狀態與 LocalStorage 管理
+    ============================================================================ */
+    const STORAGE_KEYS = {
+      LANG: 'muji_eu_lang_mode',
+      CHECKED_EVENTS: 'muji_eu_checked_events',
+      MEMOS: 'muji_eu_memos',
+      FX_CURRENCY: 'muji_eu_fx_curr',
+      FX_DIR: 'muji_eu_fx_dir'
+    };
+
+    const FX_RATES = {
+      EUR: 8.44,
+      CZK: 0.34
+    };
+
+    let state = {
+      langMode: localStorage.getItem(STORAGE_KEYS.LANG) || 'both',
+      checkedEvents: JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKED_EVENTS) || '{}'),
+      memos: JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMOS) || 'null'),
+      fxCurrency: localStorage.getItem(STORAGE_KEYS.FX_CURRENCY) || 'EUR',
+      fxDirection: localStorage.getItem(STORAGE_KEYS.FX_DIR) || 'FOREIGN_TO_HKD', // or HKD_TO_FOREIGN
+      calcExpr: '',
+      guideCityFilter: 'ALL'
+    };
+
+    // 初始化預設實用備忘錄（若 LocalStorage 為空）
+    if (!state.memos) {
+      state.memos = [
+        {
+          id: 'm-init-1',
+          title: '📌 退稅公司官網查詢 / Tax Refund Trackers',
+          body: 'Global Blue 退稅進度查詢：https://www.globalblue.com\nPlanet Tax Free 退稅查詢：https://www.planetpayment.com\n記得在布拉格機場 T1 蓋完海關章後拍照留存每張單據條碼！',
+          updatedAt: '預設範本 Default'
+        },
+        {
+          id: 'm-init-2',
+          title: '🍽️ 待預訂餐廳筆記 / Dining Reservations',
+          body: '1. D5 (12/24) 米蘭平安夜晚餐（大教堂附近，需提前訂位）\n2. D12 (12/31) 布拉格老城跨年夜晚餐\n可在 Google Maps 搜尋附近高分餐廳並貼上訂位連結於此。',
+          updatedAt: '預設範本 Default'
+        }
+      ];
+      saveMemos();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('muji-toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    /* ============================================================================
+       6. 語言模式與分頁切換
+    ============================================================================ */
+    function setLangMode(mode) {
+      state.langMode = mode;
+      localStorage.setItem(STORAGE_KEYS.LANG, mode);
+      document.body.classList.remove('lang-both', 'lang-zh', 'lang-en');
+      document.body.classList.add(`lang-${mode}`);
+
+      ['both', 'zh', 'en'].forEach(m => {
+        const btn = document.getElementById(`btn-lang-${m}`);
+        if (m === mode) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg bg-muji-paper text-muji-ink shadow-sm font-bold transition';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-muji-sub transition';
+        }
+      });
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['itinerary', 'guide', 'fx', 'memo', 'info'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          nav.classList.remove('text-muji-sub', 'font-medium');
+          nav.classList.add('text-muji-red', 'font-bold');
+        } else {
+          sec.classList.add('hidden');
+          nav.classList.remove('text-muji-red', 'font-bold');
+          nav.classList.add('text-muji-sub', 'font-medium');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAccordion(panelId, chevronId) {
+      const panel = document.getElementById(panelId);
+      const chevron = document.getElementById(chevronId);
+      panel.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    /* ============================================================================
+       7. 渲染行程表與住宿
+    ============================================================================ */
+    function renderAccommodations() {
+      const container = document.getElementById('hotel-list-container');
+      container.innerHTML = ACCOMMODATIONS.map(h => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.address)}`;
+        return `
+          <div class="p-3 rounded-xl bg-muji-bg border border-muji-line">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-muji-sage">${h.dates}</span>
+              <span class="text-xs font-semibold text-muji-ink">${h.cityZh} · ${h.cityEn}</span>
+            </div>
+            <div class="font-bold text-muji-ink mt-1">${h.name}</div>
+            <div class="text-xs text-muji-sub mt-0.5">${h.address}</div>
+            <div class="text-xs text-muji-sub mt-1">
+              <span class="zh-text">${h.noteZh}</span>
+              <span class="en-text">${h.noteEn}</span>
+            </div>
+            <div class="mt-2">
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muji-paper border border-muji-line text-xs font-semibold text-muji-ink hover:border-muji-red transition">
+                <i class="fa-solid fa-location-dot text-muji-red"></i>
+                <span>開啟 Google Maps / Map</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDaySelector() {
+      const bar = document.getElementById('day-selector-bar');
+      bar.innerHTML = ITINERARY_DAYS.map(d => `
+        <a href="#day-card-${d.day}"
+           class="shrink-0 px-3 py-1.5 rounded-xl bg-muji-paper border border-muji-line text-xs font-bold text-muji-ink hover:border-muji-red hover:text-muji-red transition shadow-sm">
+          <span>${d.day}</span>
+          <span class="text-[11px] font-normal text-muji-sub ml-0.5">${d.cityZh}</span>
+        </a>
+      `).join('');
+    }
+
+    function toggleEventCheck(eventId) {
+      state.checkedEvents[eventId] = !state.checkedEvents[eventId];
+      localStorage.setItem(STORAGE_KEYS.CHECKED_EVENTS, JSON.stringify(state.checkedEvents));
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-days-container');
+      container.innerHTML = ITINERARY_DAYS.map(day => {
+        // Bullet Reminders HTML
+        const bulletsHtml = day.bullets.map(b => `
+          <li class="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-muji-ink">
+            <span class="text-muji-red mt-1 shrink-0"><i class="fa-solid fa-circle-dot text-[10px]"></i></span>
+            <div>
+              <div class="zh-text">${b.zh}</div>
+              <div class="en-text text-muji-sub mt-0.5">${b.en}</div>
+            </div>
+          </li>
+        `).join('');
+
+        // Events Timeline HTML
+        const eventsHtml = day.events.map(ev => {
+          const isChecked = !!state.checkedEvents[ev.id];
+          const mapLink = ev.mapQuery
+            ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}`
+            : '';
+          const foodLink = ev.foodQuery
+            ? `https://www.google.com/search?q=${encodeURIComponent(ev.foodQuery + ' 食記 推薦 review')}`
+            : '';
+
+          // 重要集合/發車時間用醒目赤陶紅卡片大大標示
+          const cardStyle = ev.critical
+            ? 'bg-muji-redSoft/75 border-2 border-muji-red shadow-sm'
+            : 'bg-muji-paper border border-muji-line';
+
+          const timeBadgeStyle = ev.critical
+            ? 'bg-muji-red text-white text-sm sm:text-base font-bold px-3 py-1 rounded-lg shadow-sm'
+            : 'bg-muji-cream text-muji-ink text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg';
+
+          return `
+            <div class="rounded-xl p-3.5 sm:p-4 transition ${cardStyle} ${isChecked ? 'opacity-60' : ''}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="${timeBadgeStyle}">
+                    ${ev.critical ? '<i class="fa-solid fa-bell mr-1"></i>' : ''}${ev.time}
+                  </span>
+                  ${ev.critical ? `
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-muji-red bg-white px-2 py-0.5 rounded border border-muji-red/30">
+                      <span class="zh-text">重要集合 / 準時發車</span>
+                      <span class="en-text">KEY TIMING</span>
+                    </span>
+                  ` : ''}
+                </div>
+
+                <!-- 完成勾選按鈕 -->
+                <button onclick="toggleEventCheck('${ev.id}')"
+                        aria-label="Mark completed"
+                        class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition ${isChecked ? 'bg-muji-sage border-muji-sage text-white' : 'bg-white border-muji-line text-muji-sub'}">
+                  <i class="fa-solid fa-check text-xs"></i>
+                </button>
+              </div>
+
+              <h4 class="font-bold text-base sm:text-lg mt-2.5 leading-snug ${ev.critical ? 'text-muji-red' : 'text-muji-ink'} ${isChecked ? 'line-through' : ''}">
+                <div class="zh-text">${ev.titleZh}</div>
+                <div class="en-text text-sm sm:text-base font-semibold mt-0.5">${ev.titleEn}</div>
+              </h4>
+
+              <div class="text-xs sm:text-sm text-muji-sub mt-1.5 leading-relaxed">
+                <div class="zh-text">${ev.descZh}</div>
+                <div class="en-text mt-1">${ev.descEn}</div>
+              </div>
+
+              <!-- Google Maps 與 食記/攻略 外部按鈕 -->
+              ${(mapLink || foodLink) ? `
+                <div class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-muji-line/70">
+                  ${mapLink ? `
+                    <a href="${mapLink}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-muji-line text-xs font-bold text-muji-ink hover:border-muji-red hover:text-muji-red transition shadow-sm">
+                      <i class="fa-solid fa-map-location-dot text-muji-red"></i>
+                      <span class="zh-text">開啟 Google Maps</span>
+                      <span class="en-text">Open Maps</span>
+                    </a>
+                  ` : ''}
+                  ${foodLink ? `
+                    <a href="${foodLink}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muji-sageSoft border border-muji-sage/30 text-xs font-bold text-muji-sage hover:bg-muji-sage hover:text-white transition">
+                      <i class="fa-solid fa-utensils"></i>
+                      <span class="zh-text">查看食記 / 推薦</span>
+                      <span class="en-text">Food & Reviews</span>
+                    </a>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article id="day-card-${day.day}" class="scroll-mt-32 bg-muji-paper rounded-2xl border border-muji-line shadow-muji overflow-hidden">
+            <!-- 每日日期與城市標頭 -->
+            <div class="p-4 sm:p-5 bg-muji-cream/80 border-b border-muji-line">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-xl bg-muji-ink text-white font-bold text-base">
+                    ${day.day}
+                  </span>
+                  <div>
+                    <div class="text-xs font-bold text-muji-red">${day.date}</div>
+                    <h3 class="font-serif text-xl font-bold text-muji-ink">
+                      <span class="zh-text">${day.cityZh}</span>
+                      <span class="en-text text-base font-sans font-semibold text-muji-sub ml-1">${day.cityEn}</span>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 當地每日天氣預報徽章 -->
+              <div class="mt-3 px-3 py-2 rounded-xl bg-muji-ochreSoft border border-muji-ochre/25 flex items-center gap-2.5 text-xs">
+                <i class="fa-solid ${day.weatherIcon} text-muji-ochre text-base shrink-0"></i>
+                <div>
+                  <span class="font-bold text-muji-ochre mr-1.5">${day.temp}</span>
+                  <span class="zh-text text-muji-ink">${day.weatherZh}</span>
+                  <span class="en-text text-muji-sub block sm:inline">${day.weatherEn}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 交通與當日關鍵 Bullet Reminders -->
+            <div class="p-4 sm:px-5 bg-muji-bg/60 border-b border-muji-line">
+              <div class="text-xs font-bold uppercase tracking-wider text-muji-sub mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-route text-muji-sage"></i>
+                <span class="zh-text">當日交通動線與關鍵提示</span>
+                <span class="en-text">Transit & Key Reminders</span>
+              </div>
+              <ul class="space-y-2">
+                ${bulletsHtml}
+              </ul>
+            </div>
+
+            <!-- 當日時間軸事件卡片 -->
+            <div class="p-4 sm:p-5 space-y-3.5">
+              ${eventsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================================
+       8. 渲染深度導覽雜誌 (Magazine Style)
+    ============================================================================ */
+    function setGuideCityFilter(city) {
+      state.guideCityFilter = city;
+      renderGuide();
+    }
+
+    function renderGuide() {
+      const cities = [
+        { key: 'ALL', labelZh: '全部城市', labelEn: 'All Cities' },
+        { key: 'Rome', labelZh: '羅馬・梵蒂岡', labelEn: 'Rome' },
+        { key: 'Florence', labelZh: '佛羅倫斯', labelEn: 'Florence' },
+        { key: 'Milan', labelZh: '米蘭', labelEn: 'Milan' },
+        { key: 'Venice', labelZh: '威尼斯', labelEn: 'Venice' },
+        { key: 'Vienna', labelZh: '維也納', labelEn: 'Vienna' },
+        { key: 'Prague', labelZh: '布拉格', labelEn: 'Prague' }
+      ];
+
+      document.getElementById('guide-city-filter').innerHTML = cities.map(c => {
+        const active = state.guideCityFilter === c.key;
+        return `
+          <button onclick="setGuideCityFilter('${c.key}')"
+                  class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition border ${active ? 'bg-muji-red text-white border-muji-red' : 'bg-muji-bg text-muji-ink border-muji-line'}">
+            <span class="zh-text">${c.labelZh}</span>
+            <span class="en-text">${c.labelEn}</span>
+          </button>
+        `;
+      }).join('');
+
+      const filtered = state.guideCityFilter === 'ALL'
+        ? GUIDE_ARTICLES
+        : GUIDE_ARTICLES.filter(a => a.city === state.guideCityFilter);
+
+      document.getElementById('guide-articles-container').innerHTML = filtered.map((art, idx) => `
+        <article class="bg-muji-paper rounded-2xl border border-muji-line p-5 sm:p-6 shadow-muji magazine-prose">
+          <div class="flex items-center justify-between border-b border-muji-line pb-2.5 mb-3">
+            <span class="text-xs font-bold tracking-widest text-muji-red uppercase">${art.dayTag}</span>
+            <span class="font-mono text-xs text-muji-sub">NO. ${String(idx + 1).padStart(2, '0')}</span>
+          </div>
+
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-muji-ink leading-snug">
+            <div class="zh-text">${art.titleZh}</div>
+            <div class="en-text font-sans text-lg font-bold text-muji-ink/90 mt-1">${art.titleEn}</div>
+          </h3>
+
+          <div class="text-xs sm:text-sm font-medium text-muji-sage mt-1.5 mb-4 italic">
+            <div class="zh-text">— ${art.subtitleZh}</div>
+            <div class="en-text">— ${art.subtitleEn}</div>
+          </div>
+
+          <div class="text-sm sm:text-base text-muji-ink space-y-3 zh-text">
+            ${art.bodyZh.map(p => `<p>${p}</p>`).join('')}
+          </div>
+
+          <div class="text-sm text-muji-sub space-y-2.5 mt-3 pt-3 border-t border-dashed border-muji-line en-text">
+            ${art.bodyEn.map(p => `<p>${p}</p>`).join('')}
+          </div>
+
+          <!-- 雜誌冷知識邊欄框 -->
+          <div class="mt-4 p-3.5 rounded-xl bg-muji-cream/80 border-l-4 border-muji-red text-xs sm:text-sm leading-relaxed">
+            <div class="zh-text text-muji-ink font-medium">${art.triviaZh}</div>
+            <div class="en-text text-muji-sub mt-1">${art.triviaEn}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ============================================================================
+       9. 算式匯率計算機邏輯 (1 EUR = 8.44 HKD, 1 CZK = 0.34 HKD)
+    ============================================================================ */
+    function selectFxCurrency(curr) {
+      state.fxCurrency = curr;
+      localStorage.setItem(STORAGE_KEYS.FX_CURRENCY, curr);
+
+      const eurCard = document.getElementById('fx-card-EUR');
+      const czkCard = document.getElementById('fx-card-CZK');
+      const czkBadge = document.getElementById('fx-badge-CZK');
+
+      if (curr === 'EUR') {
+        eurCard.className = 'p-3 rounded-xl border-2 border-muji-red bg-muji-redSoft/50 text-left transition';
+        eurCard.querySelector('span:last-child').classList.remove('hidden');
+        czkCard.className = 'p-3 rounded-xl border border-muji-line bg-muji-bg text-left transition';
+        czkBadge.classList.add('hidden');
+      } else {
+        czkCard.className = 'p-3 rounded-xl border-2 border-muji-red bg-muji-redSoft/50 text-left transition';
+        czkBadge.classList.remove('hidden');
+        eurCard.className = 'p-3 rounded-xl border border-muji-line bg-muji-bg text-left transition';
+        eurCard.querySelector('span:last-child').classList.add('hidden');
+      }
+
+      updateFxDisplayLabels();
+      calcEvaluate(false);
+    }
+
+    function toggleFxDirection() {
+      state.fxDirection = state.fxDirection === 'FOREIGN_TO_HKD' ? 'HKD_TO_FOREIGN' : 'FOREIGN_TO_HKD';
+      localStorage.setItem(STORAGE_KEYS.FX_DIR, state.fxDirection);
+      updateFxDisplayLabels();
+      calcEvaluate(false);
+    }
+
+    function updateFxDisplayLabels() {
+      const code = state.fxCurrency;
+      const isForeignToHkd = state.fxDirection === 'FOREIGN_TO_HKD';
+      document.getElementById('fx-active-code').textContent = isForeignToHkd ? code : 'HKD';
+      document.getElementById('fx-dir-btn-text').textContent = isForeignToHkd
+        ? `切換為 HKD → ${code}`
+        : `切換為 ${code} → HKD`;
+      document.getElementById('calc-source-unit').textContent = isForeignToHkd ? `${code} 算式總額` : 'HKD 算式總額';
+      document.getElementById('calc-target-unit').textContent = isForeignToHkd ? '≈ 港幣 HKD' : `≈ ${code}`;
+    }
+
+    function calcAppend(char) {
+      if (state.calcExpr.length > 36) return;
+      state.calcExpr += char;
+      document.getElementById('calc-expression').textContent = state.calcExpr;
+      calcEvaluate(false);
+    }
+
+    function calcBackspace() {
+      state.calcExpr = state.calcExpr.slice(0, -1);
+      document.getElementById('calc-expression').textContent = state.calcExpr || '0';
+      calcEvaluate(false);
+    }
+
+    function calcClear() {
+      state.calcExpr = '';
+      document.getElementById('calc-expression').textContent = '0';
+      document.getElementById('calc-source-total').textContent = '0';
+      document.getElementById('calc-target-total').textContent = '0.00';
+      document.getElementById('split-6').textContent = '0.0';
+      document.getElementById('split-3').textContent = '0.0';
+    }
+
+    // 安全數學算式求值器（僅允許數字與四則運算括號）
+    function safeMathEval(expr) {
+      if (!expr || !expr.trim()) return 0;
+      // 移除尾端多餘運算符號以便即時預覽
+      let cleaned = expr.replace(/[^0-9+\-*/().]/g, '').replace(/[+\-*/.]+$/, '');
+      if (!cleaned) return 0;
+      try {
+        const result = Function('"use strict"; return (' + cleaned + ')')();
+        if (typeof result === 'number' && isFinite(result)) {
+          return result;
+        }
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function calcEvaluate(commitToExpression) {
+      const val = safeMathEval(state.calcExpr);
+      if (val === null) {
+        if (commitToExpression) showToast('算式格式不完整 / Invalid expression');
+        return;
+      }
+
+      const rate = FX_RATES[state.fxCurrency];
+      const isForeignToHkd = state.fxDirection === 'FOREIGN_TO_HKD';
+
+      const sourceFormatted = Number.isInteger(val) ? val.toLocaleString('en-US') : val.toFixed(2);
+      const converted = isForeignToHkd ? (val * rate) : (val / rate);
+      const hkdAmount = isForeignToHkd ? converted : val;
+
+      if (commitToExpression && state.calcExpr) {
+        const roundedSource = Math.round(val * 100) / 100;
+        state.calcExpr = String(roundedSource);
+        document.getElementById('calc-expression').textContent = state.calcExpr;
+      }
+
+      document.getElementById('calc-source-total').textContent = sourceFormatted;
+      document.getElementById('calc-target-total').textContent = converted.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      document.getElementById('split-6').textContent = (hkdAmount / 6).toFixed(1);
+      document.getElementById('split-3').textContent = (hkdAmount / 3).toFixed(1);
+    }
+
+    /* ============================================================================
+       10. 備忘錄模組 (LocalStorage + 網址自動轉可點擊按鈕)
+    ============================================================================ */
+    function saveMemos() {
+      localStorage.setItem(STORAGE_KEYS.MEMOS, JSON.stringify(state.memos));
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 將文字中的 http/https 網址轉換為醒目的可點擊按鈕，並保留換行
+    function formatMemoWithLinks(rawText) {
+      const escaped = escapeHtml(rawText);
+      const urlRegex = /(https?:\/\/[^\s<]+)/g;
+
+      const foundUrls = rawText.match(urlRegex) || [];
+      const linkedHtml = escaped
+        .replace(urlRegex, url => {
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-muji-red underline break-all font-medium">${url}</a>`;
+        })
+        .replace(/\n/g, '<br>');
+
+      const buttonsHtml = foundUrls.length > 0
+        ? `<div class="flex flex-wrap gap-2 mt-3 pt-2.5 border-t border-muji-line/80">
+            ${foundUrls.map((u, i) => {
+              let domain = '網頁連結';
+              try {
+                domain = new URL(u).hostname.replace('www.', '');
+              } catch (e) {}
+              return `
+                <a href="${u}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muji-red text-white text-xs font-bold shadow-sm hover:opacity-90 transition">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>開啟連結 ${foundUrls.length > 1 ? (i + 1) : ''} (${domain})</span>
+                </a>
+              `;
+            }).join('')}
+          </div>`
+        : '';
+
+      return `<div class="text-sm text-muji-ink leading-relaxed break-words">${linkedHtml}</div>${buttonsHtml}`;
+    }
+
+    function addMemoItem() {
+      const titleInput = document.getElementById('memo-title-input');
+      const bodyInput = document.getElementById('memo-body-input');
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+
+      if (!title && !body) {
+        showToast('請輸入備忘內容 / Please enter note content');
+        return;
+      }
+
+      const now = new Date();
+      const stamp = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      state.memos.unshift({
+        id: 'memo-' + Date.now(),
+        title: title || '隨手筆記 Note',
+        body: body,
+        updatedAt: stamp
+      });
+
+      saveMemos();
+      titleInput.value = '';
+      bodyInput.value = '';
+      renderMemos();
+      showToast('已儲存至本機 / Saved locally');
+    }
+
+    function deleteMemoItem(id) {
+      state.memos = state.memos.filter(m => m.id !== id);
+      saveMemos();
+      renderMemos();
+      showToast('已刪除備忘 / Note deleted');
+    }
+
+    function renderMemos() {
+      const container = document.getElementById('memo-list-container');
+      if (state.memos.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-sm text-muji-sub bg-muji-paper rounded-xl border border-muji-line">
+            尚無備忘紀錄，可在上方自由新增文字或貼上網址。
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.memos.map(m => `
+        <div class="bg-muji-paper rounded-xl border border-muji-line p-4 shadow-muji">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <h3 class="font-bold text-base text-muji-ink">${escapeHtml(m.title)}</h3>
+              <span class="text-[11px] text-muji-sub">${escapeHtml(m.updatedAt)}</span>
+            </div>
+            <button onclick="deleteMemoItem('${m.id}')"
+                    aria-label="Delete memo"
+                    class="px-2.5 py-1 rounded-lg bg-muji-bg text-muji-sub hover:text-muji-red text-xs border border-muji-line transition">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
+          ${formatMemoWithLinks(m.body)}
+        </div>
+      `).join('');
+    }
+
+    /* ============================================================================
+       11. 渲染交通攻略、緊急電話與禁忌
+    ============================================================================ */
+    function renderInfoTab() {
+      // 交通拍卡攻略
+      document.getElementById('transit-guides-container').innerHTML = TRANSIT_GUIDES.map(group => `
+        <div class="rounded-xl border border-muji-line overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-muji-cream font-bold text-sm text-muji-ink border-b border-muji-line">
+            <div class="zh-text">${group.countryZh}</div>
+            <div class="en-text text-xs text-muji-sub">${group.countryEn}</div>
+          </div>
+          <div class="p-3.5 space-y-3 bg-muji-bg/50">
+            ${group.items.map(item => `
+              <div class="p-3 rounded-xl bg-muji-paper border border-muji-line">
+                <div class="font-bold text-sm text-muji-sage">
+                  <div class="zh-text">${item.titleZh}</div>
+                  <div class="en-text text-xs mt-0.5">${item.titleEn}</div>
+                </div>
+                <div class="text-xs sm:text-sm text-muji-ink mt-1.5 leading-relaxed whitespace-pre-line zh-text">${item.descZh}</div>
+                <div class="text-xs text-muji-sub mt-1.5 leading-relaxed whitespace-pre-line en-text">${item.descEn}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // 緊急聯絡電話
+      document.getElementById('emergency-contacts-container').innerHTML = EMERGENCY_CONTACTS.map(c => {
+        const dial = c.telLink || c.number;
+        return `
+          <div class="p-3.5 rounded-xl bg-muji-bg border border-muji-line flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-muji-ink text-sm">
+                <span class="zh-text">${c.regionZh}</span>
+                <span class="en-text block text-xs text-muji-sub">${c.regionEn}</span>
+              </div>
+              <div class="font-mono font-bold text-muji-red text-sm mt-1">${c.number}</div>
+              <div class="text-xs text-muji-sub mt-0.5">
+                <span class="zh-text">${c.noteZh}</span>
+                <span class="en-text">${c.noteEn}</span>
+              </div>
+            </div>
+            <a href="tel:${dial}" class="shrink-0 w-10 h-10 rounded-xl bg-muji-red text-white flex items-center justify-center shadow-sm hover:opacity-90 transition" title="撥打電話">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      // 旅遊禁忌
+      document.getElementById('taboos-container').innerHTML = TRAVEL_TABOOS.map(t => `
+        <div class="p-3.5 rounded-xl bg-muji-bg border border-muji-line">
+          <div class="font-bold text-muji-ink">
+            <span class="zh-text">${t.titleZh}</span>
+            <span class="en-text text-xs text-muji-sub block">${t.titleEn}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-muji-ink mt-1.5 leading-relaxed zh-text">${t.descZh}</p>
+          <p class="text-xs text-muji-sub mt-1 leading-relaxed en-text">${t.descEn}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ============================================================================
+       12. 初始化執行
+    ============================================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      setLangMode(state.langMode);
+      renderAccommodations();
+      renderDaySelector();
+      renderItinerary();
+      renderGuide();
+      selectFxCurrency(state.fxCurrency);
+      renderMemos();
+      renderInfoTab();
+    });
+  </script>
+</body>
+</html>
